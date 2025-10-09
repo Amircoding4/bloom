@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گیاهان زینتی - گل‌فروشی سبز</title>
+<meta name="description" content="خرید گیاهان زینتی برای دکور خانه و محیط کار. مشاهده و خرید آنلاین گیاهان تزئینی زیبا و مقاوم.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Noto Sans Arabic', sans-serif; }
+@keyframes fadeIn {0%{opacity:0;transform:translateY(-20px);}100%{opacity:1;transform:translateY(0);} }
+.animate-fadeIn { animation: fadeIn 1.5s ease-in-out; }
+</style>
+</head>
+<body class="bg-green-50 text-gray-800 scroll-smooth">
+
+<div id="header-container"></div>
+<script>
+fetch('header.html')
+.then(response => response.text())
+.then(data => { document.getElementById('header-container').innerHTML = data; });
+</script>
+
+
+<div class="pt-24"></div>
+
+<section class="relative h-64 sm:h-80 bg-cover bg-center flex items-center justify-center" style="background-image:url('assets/images/decorative-hero.jpg');">
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+    <div class="relative text-center px-4">
+        <h1 class="text-white text-3xl sm:text-4xl md:text-5xl font-bold animate-fadeIn">گیاهان زینتی</h1>
+        <p class="text-white mt-2 sm:mt-4">گیاهان زیبا برای دکور خانه و محیط کار شما</p>
+    </div>
+</section>
+
+<section class="py-16 px-6 text-center">
+    <h2 class="text-3xl font-bold mb-10">محصولات زینتی</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col hover:translate-y-[-5px] hover:shadow-2xl transition transform">
+            <img src="assets/images/decorative1.jpg" alt="گیاه تزئینی کوچک" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-4 sm:p-5 flex flex-col flex-grow">
+                <h3 class="text-lg font-bold mb-1">گیاه تزئینی کوچک</h3>
+                <p class="text-gray-600 mb-2 flex-grow">مناسب میز کار و دکور خانه</p>
+                <button class="bg-green-700 text-white py-2 rounded-lg font-bold hover:bg-green-800 transition">خرید</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col hover:translate-y-[-5px] hover:shadow-2xl transition transform">
+            <img src="assets/images/decorative2.jpg" alt="گیاه تزئینی بزرگ" class="w-full h-48 sm:h-52 object-cover">
+            <div class="p-4 sm:p-5 flex flex-col flex-grow">
+                <h3 class="text-lg font-bold mb-1">گیاه تزئینی بزرگ</h3>
+                <p class="text-gray-600 mb-2 flex-grow">مناسب گوشه اتاق و سالن پذیرایی</p>
+                <button class="bg-green-700 text-white py-2 rounded-lg font-bold hover:bg-green-800 transition">خرید</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 px-6 text-center">
+    <a href="index.html" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">بازگشت به صفحه اصلی</a>
+</section>
+
+<footer class="bg-green-700 text-white text-center py-8 mt-10">
+    © 2025 گل‌فروشی سبز | همه حقوق محفوظ است
+</footer>
+
+<script>
+const btn = document.getElementById('menu-btn');
+const menu = document.getElementById('menu');
+btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "سانسوریا سبز",
+      "price": 150000,
+      "description": "گیاه مقاوم و کم‌نیاز برای آپارتمان",
+      "image": "products/sansevieria.jpg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "پتوس طلایی",
+      "price": 120000,
+      "description": "گیاهی با برگ‌های زیبا و شاداب",
+      "image": "products/pothos.jpg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "فیکوس بنجامین",
+      "price": 250000,
+      "description": "گیاه آپارتمانی با رشد سریع و برگ‌های زیبا",
+      "image": "products/ficus.jpg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "اسپاتی‌فیلوم سفید",
+      "price": 170000,
+      "description": "گیاهی شاداب با گل‌های سفید زیبا",
+      "image": "products/spathiphyllum.jpg"
+    }
+  }
+]

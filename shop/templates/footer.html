@@ -1,0 +1,63 @@
+{% load static %}
+<footer class="bg-green-800 text-white py-10 mt-10">
+  <div class="container mx-auto px-6 text-center sm:text-right">
+    
+    <!-- بخش بالایی -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+      
+      <!-- درباره ما -->
+      <div>
+        <h4 class="text-lg font-bold mb-3">درباره گل‌فروشی سبز</h4>
+        <p class="text-gray-200 text-sm leading-6">
+          گل‌فروشی سبز با سال‌ها تجربه در زمینه گل و گیاه، تلاش دارد 
+          طراوت و زیبایی طبیعت را به خانه و محل کار شما بیاورد 🌿
+        </p>
+      </div>
+      
+      <!-- لینک‌های مفید -->
+      <div>
+        <h4 class="text-lg font-bold mb-3">لینک‌های مفید</h4>
+        <ul class="space-y-2 text-gray-200 text-sm">
+          <li><a href="{% url 'home' %}" class="hover:text-white transition">صفحه اصلی</a></li>
+          <li><a href="{% url 'cart' %}" class="hover:text-white transition">سبد خرید</a></li>
+          <li><a href="{% url 'register' %}" class="hover:text-white transition">ثبت‌نام / ورود</a></li>
+          <li><a href="#categories" class="hover:text-white transition">دسته‌بندی‌ها</a></li>
+        </ul>
+      </div>
+
+      <!-- تماس با ما -->
+      <div>
+        <h4 class="text-lg font-bold mb-3">تماس با ما</h4>
+        <p class="text-gray-200 text-sm mb-2">📞 ۰۹۱۲۳۴۵۶۷۸۹</p>
+        <p class="text-gray-200 text-sm mb-4">📍 تهران، خیابان ولیعصر، پلاک ۲۲۲</p>
+
+        <!-- شبکه‌های اجتماعی -->
+        <div class="flex justify-center sm:justify-start gap-4 text-2xl">
+          <!-- واتساپ -->
+          <a href="https://wa.me/989123456789" target="_blank" aria-label="WhatsApp" class="hover:text-green-400 transition">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <!-- تلگرام -->
+          <a href="https://t.me/yourchannel" target="_blank" aria-label="Telegram" class="hover:text-blue-400 transition">
+            <i class="fab fa-telegram"></i>
+          </a>
+          <!-- اینستاگرام -->
+          <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram" class="hover:text-pink-400 transition">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- خط جداکننده -->
+    <div class="border-t border-green-600 my-6"></div>
+
+    <!-- کپی‌رایت -->
+    <p class="text-sm text-gray-300">
+      © 2025 گل‌فروشی سبز | تمامی حقوق محفوظ است 🌸
+    </p>
+  </div>
+</footer>
+
+<!-- آیکون‌های Font Awesome -->
+<script src="https://kit.fontawesome.com/0b9d60b4a3.js" crossorigin="anonymous"></script>

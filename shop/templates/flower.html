@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دسته‌گل‌ها - گل‌فروشی سبز</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Noto Sans Arabic', sans-serif; }
+</style>
+</head>
+
+<body class="bg-green-50 text-gray-800">
+
+<!-- ✅ هدر مشترک -->
+<div id="header-container"></div>
+<script>
+fetch('header.html')
+.then(res => res.text())
+.then(data => {
+  document.getElementById('header-container').innerHTML = data;
+
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+  const isLoggedIn = localStorage.getItem('loggedIn');
+  const authButtons = document.getElementById('auth-buttons');
+  const userButtons = document.getElementById('user-buttons');
+
+  if(isLoggedIn){
+    authButtons?.classList.add('hidden');
+    userButtons?.classList.remove('hidden');
+  }
+
+  document.getElementById('logout-btn')?.addEventListener('click', () => {
+    localStorage.removeItem('loggedIn');
+    location.reload();
+  });
+});
+</script>
+
+<!-- ✅ محتوای صفحه -->
+<div id="main-content" class="pt-28">
+
+  <!-- بخش معرفی -->
+  <section class="text-center py-12 bg-green-700 text-white">
+    <h1 class="text-4xl font-bold mb-4">دسته‌گل‌های خاص برای هر مناسبتی</h1>
+    <p class="text-lg">از دسته‌گل‌های عاشقانه تا دسته‌گل‌های رسمی — با عشق طراحی‌شده برای لحظات خاص شما 🌹</p>
+  </section>
+
+  <!-- دسته‌بندی داخلی -->
+  <section class="py-10 px-6 text-center bg-green-100">
+    <h2 class="text-2xl font-bold mb-6">دسته‌بندی‌های دسته‌گل</h2>
+    <div class="flex flex-wrap justify-center gap-6">
+      <a href="#birthday" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">دسته‌گل تولد</a>
+      <a href="#box" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">باکس گل</a>
+      <a href="#funeral" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">دسته‌گل ترحیم</a>
+    </div>
+  </section>
+
+  <!-- 🌼 دسته گل تولد -->
+  <section id="birthday" class="py-16 px-6 text-center">
+    <h3 class="text-3xl font-bold mb-10 text-green-800">🎂 دسته‌گل تولد</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold mb-2">دسته‌گل صورتی ملایم</h4>
+          <p class="text-gray-600 mb-3">انتخابی عاشقانه برای تولد عزیزانتان 💖</p>
+          <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">افزودن به سبد</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1526040652367-ac003a0475fe" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold mb-2">دسته‌گل رنگارنگ شاد</h4>
+          <p class="text-gray-600 mb-3">پر از انرژی مثبت و لبخند 🌈</p>
+          <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">افزودن به سبد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌹 باکس گل -->
+  <section id="box" class="py-16 px-6 text-center bg-green-50">
+    <h3 class="text-3xl font-bold mb-10 text-green-800">💐 باکس گل</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold mb-2">باکس رز قرمز</h4>
+          <p class="text-gray-600 mb-3">انتخابی کلاسیک برای عشق و صمیمیت ❤️</p>
+          <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">افزودن به سبد</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold mb-2">باکس گل لوکس سفید</h4>
+          <p class="text-gray-600 mb-3">هدیه‌ای شیک و ظریف برای مراسم خاص ✨</p>
+          <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">افزودن به سبد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚰️ دسته گل ترحیم -->
+  <section id="funeral" class="py-16 px-6 text-center bg-gray-100">
+    <h3 class="text-3xl font-bold mb-10 text-gray-800">⚱️ دسته‌گل ترحیم</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h4 class="font-bold mb-2">دسته‌گل سفید آرامش</h4>
+          <p class="text-gray-600 mb-3">نمادی از احترام، آرامش و یاد ماندگار 🤍</p>
+          <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">افزودن به سبد</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366" class="w-full h-48 object-cover">
