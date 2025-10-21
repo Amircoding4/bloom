@@ -1,111 +1,215 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دستورالعمل نگهداری گیاهان - گل‌فروشی سبز</title>
-<meta name="description" content="راهنمای کامل نگهداری گیاهان آپارتمانی و فضای باز، شامل نیازهای آبیاری، نور، دما و نکات علمی برای حفظ سلامت گیاهان پرفروش.">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<style>
-body { font-family: 'Noto Sans Arabic', sans-serif; }
-h2 { margin-top: 2rem; margin-bottom: 1rem; }
-p { margin-bottom: 1rem; line-height: 1.6; }
-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-th, td { border: 1px solid #ccc; padding: 0.75rem; text-align: center; }
-th { background-color: #4ade80; color: #fff; }
-tr:nth-child(even) { background-color: #dcfce7; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دایرة‌المعارف نگهداری گیاهان آپارتمانی — گل‌فروشی سبز</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+    :root{
+      --accent: #16a34a;
+      --muted: #6b7280;
+    }
+    .plant-card{
+      background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(250,250,250,0.6));
+      backdrop-filter: blur(6px);
+    }
+    .scroll-mt { scroll-margin-top: 6.5rem; }
+  </style>
 </head>
-<body class="bg-green-50 text-gray-800 scroll-smooth">
+<body class="bg-green-50 text-gray-800 antialiased">
 
-<div id="header-container"></div>
-<script>
-fetch('header.html')
-.then(response => response.text())
-.then(data => { document.getElementById('header-container').innerHTML = data; });
-</script>
+  {% include 'header.html' %}
 
+  <div class="pt-28"></div>
 
-<div class="pt-24"></div>
+  <header class="max-w-6xl mx-auto px-4 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-green-800 mb-3">دایرة‌المعارف نگهداری گیاهان آپارتمانی</h1>
+    <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-6">راهنمای علمی، عملی و تفصیلی برای ۱۰ گیاه پرفروش: نور، خاک، آب، کود، مشکلات رایج، تکثیر و ترفندهای دکوراتیو — همه در یک صفحه.</p>
+    <input id="plant-search" type="search" placeholder="جستجوی سریع..." class="w-full md:w-2/3 px-4 py-3 rounded-full shadow-sm border focus:outline-none focus:ring-2 focus:ring-green-300">
+  </header>
 
-<section class="py-16 px-6 max-w-5xl mx-auto">
-    <h1 class="text-4xl font-bold mb-6 text-center">دستورالعمل نگهداری گیاهان</h1>
-    <p>نگهداری درست گیاهان آپارتمانی و فضای باز باعث افزایش طول عمر و سلامت آن‌ها می‌شود. در این مقاله، نیازهای اصلی گیاهان محبوب و پرفروش را بررسی می‌کنیم و نکات علمی و کاربردی ارائه می‌دهیم.</p>
-
-    <h2>جدول نیازهای گیاهان پرفروش</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>نام گیاه</th>
-                <th>نور</th>
-                <th>آبیاری</th>
-                <th>دمای ایده‌آل</th>
-                <th>نکات علمی</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>سانسوریا</td>
-                <td>نور متوسط تا کم</td>
-                <td>کم، هفته‌ای 1-2 بار</td>
-                <td>18-27°C</td>
-                <td>قابلیت تصفیه هوا و آزادسازی اکسیژن در شب</td>
-            </tr>
-            <tr>
-                <td>پوتوس</td>
-                <td>نور غیر مستقیم</td>
-                <td>هفته‌ای 1 بار</td>
-                <td>18-30°C</td>
-                <td>رونده و مقاوم، مناسب شلف و آویز</td>
-            </tr>
-            <tr>
-                <td>فیکوس</td>
-                <td>نور متوسط</td>
-                <td>مرطوب نگه داشتن خاک، ولی بدون غرقابی شدن</td>
-                <td>20-28°C</td>
-                <td>برگ‌های بزرگ و براق، بهبود زیبایی داخلی</td>
-            </tr>
-            <tr>
-                <td>ساکولنت‌ها و کاکتوس‌ها</td>
-                <td>نور مستقیم تا متوسط</td>
-                <td>هر 2-3 هفته</td>
-                <td>15-30°C</td>
-                <td>نیاز کم به آب، مناسب میز کار و فضای کوچک</td>
-            </tr>
-            <tr>
-                <td>بگونیا</td>
-                <td>نور ملایم تا متوسط</td>
-                <td>مرطوب نگه داشتن خاک، جلوگیری از خشکی برگ</td>
-                <td>18-25°C</td>
-                <td>گل‌های رنگی و جذاب، مناسب تراس و بالکن</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2>نکات کلیدی نگهداری</h2>
-    <ul class="list-disc list-inside mb-4">
-        <li>هر گیاه به میزان نور و آب مخصوص خود نیاز دارد.</li>
-        <li>دما و رطوبت محیط را با نیاز گیاهان تنظیم کنید.</li>
-        <li>استفاده از گلدان‌های مناسب و زهکشی صحیح برای جلوگیری از پوسیدگی ریشه ضروری است.</li>
-        <li>هر چند وقت یک بار برگ‌ها را تمیز کنید تا گیاه بتواند تنفس بهتری داشته باشد.</li>
-    </ul>
-
-    <div class="text-center mt-8">
-        <a href="index.html" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">بازگشت به صفحه اصلی</a>
+  <!-- NAV GRID -->
+  <section class="max-w-6xl mx-auto px-4 mt-10">
+    <h2 class="text-2xl font-bold text-green-800 mb-4">انتخاب سریع گیاه</h2>
+    <div id="nav-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+      {% for plant in plants %}
+      <a href="#plant-{{ plant.id }}" class="plant-card group p-4 rounded-2xl flex flex-col items-center text-center shadow hover:shadow-lg transition transform hover:-translate-y-1">
+        <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-green-100 mb-2">
+          {% if plant.image %}
+          <img src="{{ plant.image.url }}" alt="{{ plant.name }}" class="w-full h-full object-cover">
+          {% else %}
+          <div class="w-full h-full bg-green-200"></div>
+          {% endif %}
+        </div>
+        <div class="text-sm font-semibold text-green-800 group-hover:text-green-900">{{ plant.name }}</div>
+        <div class="text-xs text-gray-500 mt-1">{{ plant.latin|default:"" }}</div>
+      </a>
+      {% endfor %}
     </div>
-</section>
+  </section>
 
-<footer class="bg-green-700 text-white text-center py-8 mt-10">
-    © 2025 گل‌فروشی سبز | همه حقوق محفوظ است
-</footer>
+  <!-- TOC -->
+  <section class="max-w-6xl mx-auto px-4 mt-8">
+    <nav class="bg-white rounded-xl p-4 shadow-sm">
+      <h3 class="font-bold text-green-700 mb-2">فهرست سریع</h3>
+      <ul class="flex flex-wrap gap-3">
+        {% for plant in plants %}
+        <li><a class="inline-block text-sm text-green-600 hover:underline" href="#plant-{{ plant.id }}">{{ plant.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </section>
 
-<script>
-const btn = document.getElementById('menu-btn');
-const menu = document.getElementById('menu');
-btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
-</script>
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+    {% for plant in plants %}
+    <article id="plant-{{ plant.id }}" class="scroll-mt bg-white rounded-3xl shadow-lg overflow-hidden">
+      <div class="md:flex">
+        <div class="md:w-1/2">
+          {% if plant.image %}
+          <img src="{{ plant.image.url }}" alt="{{ plant.name }}" class="w-full h-80 md:h-full object-cover">
+          {% else %}
+          <div class="w-full h-80 md:h-full bg-green-200"></div>
+          {% endif %}
+        </div>
+        <div class="md:w-1/2 p-6 lg:p-10">
+          <header class="mb-4">
+            <h2 class="text-2xl font-extrabold text-green-800">{{ plant.name }} <span class="text-sm text-gray-500 mr-2">{{ plant.latin }}</span></h2>
+            <p class="text-sm text-gray-600 mt-2">{{ plant.description|default:"معرفی کوتاه..." }}</p>
+          </header>
+
+          <section class="mb-4">
+            <h3 class="font-semibold text-green-700 mb-2">مشخصات نگهداری</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full table-auto text-sm">
+                <tbody>
+                  <tr class="border-b">
+                    <td class="py-2 font-medium w-40 text-gray-700">نور</td>
+                    <td class="py-2 text-gray-700">{{ plant.light|default:"-" }}</td>
+                  </tr>
+                  <tr class="border-b bg-gray-50">
+                    <td class="py-2 font-medium text-gray-700">آبیاری</td>
+                    <td class="py-2 text-gray-700">{{ plant.watering|default:"-" }}</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="py-2 font-medium text-gray-700">خاک پیشنهادی</td>
+                    <td class="py-2 text-gray-700">{{ plant.soil|default:"-" }}</td>
+                  </tr>
+                  <tr class="border-b bg-gray-50">
+                    <td class="py-2 font-medium text-gray-700">کود</td>
+                    <td class="py-2 text-gray-700">{{ plant.fertilizer|default:"-" }}</td>
+                  </tr>
+                  <tr class="border-b">
+                    <td class="py-2 font-medium text-gray-700">دمای ایده‌آل</td>
+                    <td class="py-2 text-gray-700">{{ plant.temperature|default:"-" }}</td>
+                  </tr>
+                  <tr class="border-b bg-gray-50">
+                    <td class="py-2 font-medium text-gray-700">رطوبت</td>
+                    <td class="py-2 text-gray-700">{{ plant.humidity|default:"-" }}</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium text-gray-700">سرعت رشد</td>
+                    <td class="py-2 text-gray-700">{{ plant.growth_rate|default:"-" }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {% if plant.decor_tips %}
+          <section class="mb-4">
+            <h3 class="font-semibold text-green-700 mb-2">نکات تزئینی</h3>
+            <p class="text-sm text-gray-600">{{ plant.decor_tips }}</p>
+          </section>
+          {% endif %}
+
+          <footer class="mt-4">
+            <div class="flex gap-3 items-center">
+              <a href="#top" class="text-sm text-green-600 hover:underline">↑ بازگشت بالا</a>
+              <button 
+                class="ml-auto bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700 transition add-growing-btn" 
+                data-plant-id="{{ plant.id }}">
+                افزودن به گیاهان در حال پرورش 🌿
+              </button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+
+  <!-- پیام موفقیت -->
+  <div id="message-container" class="fixed top-5 left-1/2 transform -translate-x-1/2 hidden z-50">
+    <div id="message-box" class="bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg"></div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.querySelectorAll('.add-growing-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const plantId = btn.dataset.plantId;
+        fetch("/add-growing/", {
+          method: "POST",
+          headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "X-Requested-With": "XMLHttpRequest",
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: "plant_id=" + encodeURIComponent(plantId)
+        })
+        .then(res => res.json())
+        .then(data => {
+          const msgBox = document.getElementById('message-box');
+          msgBox.textContent = data.message;
+          msgBox.className = data.status === "success" ? 
+            "bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg" : 
+            "bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-lg";
+          document.getElementById('message-container').classList.remove('hidden');
+          setTimeout(() => document.getElementById('message-container').classList.add('hidden'), 2500);
+        });
+      });
+    });
+
+    // live search
+    const plants = Array.from(document.querySelectorAll('#nav-grid a'));
+    const sections = Array.from(document.querySelectorAll('article[id]'));
+    const input = document.getElementById('plant-search');
+    function normalizeText(s){ return s.trim().replace(/\s+/g,' ').toLowerCase(); }
+    if(input){
+      input.addEventListener('input', () => {
+        const q = normalizeText(input.value || "");
+        plants.forEach(a => {
+          const name = normalizeText(a.textContent);
+          a.style.display = (!q || name.includes(q)) ? 'flex' : 'none';
+        });
+        sections.forEach(sec => {
+          const title = normalizeText(sec.querySelector('h2').textContent);
+          sec.style.display = (!q || title.includes(q)) ? '' : 'none';
+        });
+      });
+    }
+
+    // smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(e)=>{
+        const href = a.getAttribute('href');
+        if(href.startsWith('#') && href.length>1){
+          e.preventDefault();
+          const target = document.getElementById(href.substring(1));
+          if(target){
+            const y = target.getBoundingClientRect().top + window.pageYOffset - 96;
+            window.scrollTo({top:y, behavior:'smooth'});
+            history.replaceState(null,'',href);
+          }
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

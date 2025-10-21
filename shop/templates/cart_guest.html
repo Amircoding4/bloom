@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبد خرید مهمان - گل‌فروشی سبز</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navbar ساده -->
+<div id="header-container">{% include 'header.html' %}</div>
+
+<div class="max-w-5xl mx-auto mt-8 p-4 bg-white shadow rounded">
+  <h1 class="text-2xl font-bold mb-4">سبد خرید شما</h1>
+
+  {% if cart_items %}
+  <table class="w-full text-right">
+    <thead>
+      <tr class="border-b">
+        <th class="py-2">محصول</th>
+        <th class="py-2">تعداد</th>
+        <th class="py-2">قیمت</th>
+        <th class="py-2">عملیات</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in cart_items %}
+      <tr class="border-b">
+        <td class="py-2">{{ item.product.name }}</td>
+        <td class="py-2">
+          <button onclick="updateGuestCart('{% url 'guest_cart_decrease' item.product.id %}', 'decrease', {{ item.product.id }})" class="bg-yellow-400 hover:bg-yellow-500 text-white px-2 rounded">-</button>
+          <span id="quantity-{{ item.product.id }}" class="px-2">{{ item.quantity }}</span>
+          <button onclick="updateGuestCart('{% url 'guest_cart_increase' item.product.id %}', 'increase', {{ item.product.id }})" class="bg-green-500 hover:bg-green-600 text-white px-2 rounded">+</button>
+        </td>
+        <td class="py-2">{{ item.product.price|floatformat:0 }} تومان</td>
+        <td class="py-2">
+          <button onclick="updateGuestCart('{% url 'guest_cart_remove' item.product.id %}', 'remove', {{ item.product.id }})" class="bg-red-500 hover:bg-red-600 text-white px-2 rounded">حذف</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="mt-4 text-right">
+    <span class="font-bold text-lg">جمع کل: </span>
+    <span class="text-lg">{{ total|floatformat:0 }} تومان</span>
+  </div>
+  {% else %}
+    <p class="text-center py-4">سبد خرید شما خالی است.</p>
+  {% endif %}
+</div>
+
+<!-- پیام موفقیت -->
+<div id="cart-message" class="fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded hidden"></div>
+
+<script>
+function updateGuestCart(url, action, productId) {
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: {
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+        },
+        success: function(response) {
+            if (action === 'increase' || action === 'decrease') {
+                $('#quantity-' + productId).text(response.quantity);
+            } else if (action === 'remove') {
+                location.reload();  // ساده‌ترین روش حذف کامل از جدول
+            }
+
+            // نمایش پیام موفقیت
+            if (response.message) {
+                $('#cart-message').text(response.message).fadeIn();
+                setTimeout(() => { $('#cart-message').fadeOut(); }, 2500);
+            }
+
+            // به‌روزرسانی شمارنده سبد خرید
+            let totalCount = 0;
+            $('span[id^="quantity-"]').each(function(){ totalCount += parseInt($(this).text()); });
+            $('#cart-count').text(totalCount);
+        }
+    });
+}
+</script>
+
+</body>
+</html>

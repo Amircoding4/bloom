@@ -1,0 +1,156 @@
+{% load static %}
+{% load humanize %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعه‌های هدیه و جعبه‌های ترکیبی — Bloom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 font-vazirmatn">
+
+
+<div id="header-container">
+    {% include 'header.html' %}
+</div>
+
+
+   
+
+<div class="pt-24"></div>
+
+<main class="max-w-7xl mx-auto px-4">
+
+  <!-- HERO -->
+  <section class="text-center bg-gradient-to-br from-pink-100 via-purple-50 to-blue-50 py-16 rounded-xl shadow-md mb-10">
+    <h1 class="text-3xl font-bold mb-3">مجموعه‌های هدیه و جعبه‌های ترکیبی</h1>
+    <p class="text-gray-700 mb-5">هدایای آماده و قابل سفارشی‌سازی برای هر مناسبت — شیک، خاص و با بسته‌بندی زیبا.</p>
+    <a href="#bundles" class="bg-pink-500 text-white px-6 py-2 rounded-lg shadow hover:bg-pink-600 transition mx-2">مشاهده مجموعه‌ها</a>
+    <a href="#build" class="border border-pink-500 text-pink-500 px-6 py-2 rounded-lg hover:bg-pink-100 transition mx-2">ساخت جعبه سفارشی</a>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles" class="mb-12">
+    <h2 class="text-2xl font-bold mb-6">مجموعه‌های آماده</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {% for b in bundles %}
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col hover:scale-105 hover:shadow-xl transition transform">
+        <a href="{% url 'bundle_detail' b.id %}">
+          {% if b.image %}
+          <img src="{{ b.image.url }}" alt="{{ b.name }}" class="w-full h-48 object-cover">
+          {% else %}
+          <img src="{% static 'shop/img/placeholder-bundle.jpg' %}" alt="{{ b.name }}" class="w-full h-48 object-cover">
+          {% endif %}
+        </a>
+        <div class="p-4 flex flex-col flex-grow">
+          <h3 class="text-lg font-bold mb-1">{{ b.name }}</h3>
+          <p class="text-gray-600 flex-grow">{{ b.short_description|default:"مجموعه‌ای خاص و هدیه‌ای شکیل" }}</p>
+          <p class="font-bold text-green-700 mb-2">{{ b.price }} تومان</p>
+          <form method="post" action="{% url 'add_bundle_to_cart' b.id %}">
+            {% csrf_token %}
+            <button type="submit" class="bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition w-full">افزودن به سبد</button>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <p>در حال حاضر بسته‌ای موجود نیست.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- BUILD YOUR OWN -->
+  <section id="build" class="mb-12">
+    <h2 class="text-2xl font-bold mb-3">خودت بساز 🎁</h2>
+    <p class="text-gray-700 mb-6">جعبه هدیه خودت رو بساز: انتخاب اقلام، کارت و افزودنی‌ها.</p>
+
+    <form method="post" action="{% url 'build_bundle' %}" class="bg-white p-6 rounded-2xl shadow-md space-y-4">
+      {% csrf_token %}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 font-medium">جعبه پایه</label>
+          <select name="base_box" required class="w-full border rounded-md p-2">
+            {% for box in build_options.base_boxes %}
+              <option value="{{ box.id }}">{{ box.name }} — {{ box.price }} تومان</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">محصول اصلی</label>
+          <select name="primary_item" required class="w-full border rounded-md p-2">
+            {% for p in build_options.primary_items %}
+              <option value="{{ p.id }}">{{ p.name }} — {{ p.price }} تومان</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 font-medium">افزودنی (اختیاری)</label>
+          <select name="addon_1" class="w-full border rounded-md p-2">
+            <option value="">— بدون افزودنی —</option>
+            {% for a in build_options.add_ons %}
+              <option value="{{ a.id }}">{{ a.name }} (+{{ a.price }} تومان)</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">پیام کارت هدیه</label>
+          <textarea name="gift_message" placeholder="مثلاً: تولدت مبارک!" class="w-full border rounded-md p-2"></textarea>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <p class="font-bold mb-2">قیمت تقریبی: <span id="build-price">— تومان</span></p>
+        <button type="submit" class="bg-blue-500 text-white py-2 px-6 rounded-lg hover:bg-blue-600 transition">ساخت و افزودن به سبد</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- WHY -->
+  <section id="why-bundles" class="mb-12">
+    <h2 class="text-2xl font-bold mb-3">چرا بسته هدیه؟</h2>
+    <ul class="list-disc list-inside text-gray-700 space-y-1">
+      <li>انتخاب سریع و بی‌دردسر</li>
+      <li>بسته‌بندی خاص و آمادهٔ ارسال</li>
+      <li>گزینه‌های اقتصادی‌تر از خرید جداگانه</li>
+    </ul>
+  </section>
+
+  <!-- RECOMMENDED -->
+  <section id="recommended" class="mb-12">
+    <h2 class="text-2xl font-bold mb-6">پیشنهادهای مرتبط</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {% for p in recommended %}
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:scale-105 hover:shadow-xl transition transform">
+        <a href="{% url 'product_detail' p.id %}">
+          {% if p.image %}
+          <img src="{{ p.image.url }}" alt="{{ p.name }}" class="w-full h-48 object-cover">
+          {% else %}
+          <img src="{% static 'shop/img/placeholder.jpg' %}" alt="{{ p.name }}" class="w-full h-48 object-cover">
+          {% endif %}
+          <div class="p-4">
+            <p class="font-bold">{{ p.name }}</p>
+            <p class="text-green-700">{{ p.price }} تومان</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+
+<!-- فوتر -->
+<footer class="bg-white border-t py-6 text-center text-gray-600">
+    © 2025 Bloom — فروشگاه آنلاین هدایای خاص
+</footer>
+
+<script>
+const btn = document.getElementById('menu-btn');
+const menu = document.getElementById('menu');
+btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+</script>
+
+</body>
+</html>
