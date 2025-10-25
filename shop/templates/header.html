@@ -1,81 +1,134 @@
-<!-- اضافه کردن Material Icons -->
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-<header class="bg-gradient-to-r from-green-400 to-green-700 text-white fixed w-full z-50 shadow-lg">
+{% load static %}
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
 
     <!-- لوگو -->
-    <a href="{% url 'home' %}" class="text-2xl font-extrabold tracking-wide hover:scale-105 transition-transform duration-300">
-      گل‌فروشی سبز
+    <a href="{% url 'home' %}" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center text-white shadow-md">سانا</div>
+      <div class="hidden sm:block">
+        <div class="text-lg font-extrabold">گل‌فروشی سانا</div>
+        <div class="text-xs text-gray-600">گیاهان آرامش شما را در محل زندگیتان امین میکنند</div>
+      </div>
     </a>
 
-    <!-- دکمه همبرگری موبایل -->
-    <button id="menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded hover:text-black focus:outline-none transition-colors duration-300">
-      <span class="material-icons">menu</span>
-    </button>
+    <!-- لینک‌های دسکتاپ -->
+    <nav class="hidden md:flex items-center gap-6 text-sm">
+      <a href="{% url 'home' %}#products" class="hover:text-red-700 transition">محصولات</a>
+      <a href="{% url 'home' %}#about" class="hover:text-red-700 transition">درباره ما</a>
+      <a href="{% url 'home' %}#contact" class="hover:text-red-700 transition">تماس</a>
+    </nav>
 
-    <!-- لینک‌ها دسکتاپ -->
-    <ul class="hidden md:flex gap-6 text-lg items-center">
-      <li><a href="{% url 'home' %}#hero" class="hover:text-green-200 transition-colors duration-300">خانه</a></li>
-      <li><a href="{% url 'home' %}#categories" class="hover:text-green-200 transition-colors duration-300">دسته‌بندی‌ها</a></li>
-      <li><a href="{% url 'home' %}#products" class="hover:text-green-200 transition-colors duration-300">محصولات</a></li>
-      <li><a href="{% url 'home' %}#contact" class="hover:text-green-200 transition-colors duration-300">تماس با ما</a></li>
-    </ul>
-
-    <!-- آیکون‌های کاربر دسکتاپ -->
-    <div class="hidden md:flex gap-4 items-center">
+    <!-- دکمه‌ها و آیکون‌های کاربر دسکتاپ -->
+    <div class="flex items-center gap-3">
       {% if user.is_authenticated %}
-        <a href="{% url 'cart' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">shopping_cart</span>
+        <a href="{% url 'cart' %}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-red-700 text-white shadow hover:scale-105 transition-transform">
+          سبد خرید
+          <span class="text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
         </a>
-        <a href="{% url 'logout' %}" class="hover:text-red-400 transition-colors duration-300">
-          <span class="material-icons">logout</span>
-        </a>
+        <a href="{% url 'logout' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">خروج</a>
       {% else %}
-        <a href="{% url 'login' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">login</span>
-        </a>
-        <a href="{% url 'register' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">person_add</span>
-        </a>
+        <a href="{% url 'login' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">ورود</a>
+        <a href="{% url 'register' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">ثبت‌نام</a>
       {% endif %}
-    </div>
 
+      <!-- منوی همبرگری موبایل -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <!-- منوی همبرگری موبایل -->
-  <div id="mobile-menu" class="hidden md:hidden bg-gradient-to-b from-green-400 to-green-700/95 text-white p-6 flex flex-col gap-4">
-    <a href="{% url 'home' %}#hero" class="hover:text-green-200 transition-colors duration-300">خانه</a>
-    <a href="{% url 'home' %}#categories" class="hover:text-green-200 transition-colors duration-300">دسته‌بندی‌ها</a>
-    <a href="{% url 'home' %}#products" class="hover:text-green-200 transition-colors duration-300">محصولات</a>
-    <a href="{% url 'home' %}#contact" class="hover:text-green-200 transition-colors duration-300">تماس با ما</a>
+  <!-- منوی موبایل -->
+  <div id="mobileNav" class="md:hidden hidden border-t border-gray-100">
+    <div class="px-4 py-3 flex flex-col gap-2">
+      <a href="{% url 'home' %}#products" class="py-2 hover:text-red-700 transition">محصولات</a>
+      <a href="{% url 'home' %}#about" class="py-2 hover:text-red-700 transition">درباره ما</a>
+      <a href="{% url 'home' %}#contact" class="py-2 hover:text-red-700 transition">تماس</a>
+     {% if user.is_authenticated %}
+        <a href="{% url 'cart' %}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-red-700 text-white shadow hover:scale-105 transition-transform">
+          سبد خرید
+          <span class="cart-count text-xs bg-white/20 px-2 rounded">0</span>
+        </a>
+    
 
-    <!-- آیکون‌های کاربر موبایل -->
-    <div class="flex gap-4 mt-4">
-      {% if user.is_authenticated %}
-        <a href="{% url 'cart' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">shopping_cart</span>
-        </a>
-        <a href="{% url 'logout' %}" class="hover:text-red-400 transition-colors duration-300">
-          <span class="material-icons">logout</span>
-        </a>
+        
+<a href="{% url 'logout' %}" class="py-2 text-red-600 hover:text-red-800 transition">خروج</a>
       {% else %}
-        <a href="{% url 'login' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">login</span>
-        </a>
-        <a href="{% url 'register' %}" class="hover:text-green-200 transition-colors duration-300">
-          <span class="material-icons">person_add</span>
-        </a>
+        <a href="{% url 'login' %}" class="py-2 hover:text-red-700 transition">ورود</a>
+        <a href="{% url 'register' %}" class="py-2 hover:text-red-700 transition">ثبت‌نام</a>
       {% endif %}
     </div>
   </div>
 </header>
 
 <script>
-const btn = document.getElementById('menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
 
-btn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
+  menuBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('hidden');
+
+  });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const cartCountEl = document.querySelector('#cart-count');
+
+  menuBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('hidden');
+  });
+
+  // تابع برای آپدیت تعداد سبد خرید
+  async function updateCartCount() {
+    try {
+      const response = await fetch("{% url 'cart_count' %}");
+      const data = await response.json();
+      if (cartCountEl) {
+        cartCountEl.textContent = data.count;
+      }
+    } catch (err) {
+      console.error('خطا در بروزرسانی سبد خرید:', err);
+    }
+  }
+
+  // هر 5 ثانیه یکبار بررسی کن
+  setInterval(updateCartCount, 5000);
+
+  // اولین بار هم فراخوانی کن
+  updateCartCount();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  menuBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('hidden');
+  });
+
+  const cartCountEls = document.querySelectorAll('.cart-count');
+
+  async function updateCartCount() {
+    try {
+      const response = await fetch("{% url 'cart_count' %}");
+      const data = await response.json();
+      cartCountEls.forEach(el => {
+        el.textContent = data.count;
+      });
+    } catch (err) {
+      console.error('خطا در بروزرسانی سبد خرید:', err);
+    }
+  }
+
+  // بروزرسانی اولیه
+  updateCartCount();
+
+  // بروزرسانی هر 5 ثانیه
+  setInterval(updateCartCount, 5000);
 });
 </script>

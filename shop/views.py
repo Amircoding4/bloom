@@ -929,7 +929,19 @@ def carousel_products_view(request):
     return render(request, 'carousel_products.html', {'carousel_products': carousel_products})
 
 
+#شماره ی کنار دکمه سبد
+from django.http import JsonResponse
 
+def cart_count(request):
+    if request.user.is_authenticated:
+        # اگر کاربر لاگین کرده، تعداد اقلام در CartItem خودش
+        cart_items = CartItem.objects.filter(user=request.user)
+        count = sum(item.quantity for item in cart_items)
+    else:
+        # اگر کاربر لاگین نکرده، تعداد از session
+        cart = request.session.get('cart', {})  # cart = {"product_id": quantity}
+        count = sum(cart.values())
 
+    return JsonResponse({'count': count})
 
 

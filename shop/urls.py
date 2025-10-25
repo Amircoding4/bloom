@@ -21,6 +21,7 @@ urlpatterns = [
     path('cart/increase/<int:product_id>/', views.cart_increase, name='cart_increase'),
     path('cart/decrease/<int:product_id>/', views.cart_decrease, name='cart_decrease'),
     path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
+    path('cart/count/', views.cart_count, name='cart_count'),
 
     #سبد کاربر مهمان
    path('guest-cart/', views.guest_cart_view, name='guest_cart'),

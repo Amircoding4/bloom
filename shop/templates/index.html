@@ -21,49 +21,6 @@
 
 <!-- ✅ هدر -->
 <div id="header-container">{% include 'header.html' %}</div>
-<!-- ✅ کاروسل محصولات -->
-<!-- ✅ Carousel محصولات -->
-<!-- ✅ Carousel محصولات -->
-<section class="py-20 px-6 text-center">
-    <h3 class="text-3xl font-bold mb-6">محصولات ویژه</h3>
-
- <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-xl shadow-lg">
-    <!-- Track -->
-    <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out">
-        {% for product in carousel_products %}
-        <div class="carousel-item min-w-full p-6 flex flex-col items-center bg-white">
-            {% if product.image %}
-            <img src="{{ product.image.url }}" alt="{{ product.name }}"
-                class="w-full h-64 sm:h-72 md:h-80 object-cover rounded-lg mb-4 shadow-md">
-            {% endif %}
-            <h4 class="font-semibold text-xl mb-2 text-gray-800 text-center">{{ product.name }}</h4>
-            <p class="text-gray-600 text-center">{{ product.description|truncatewords:12 }}</p>
-            <p class="text-green-700 font-bold mt-3 text-lg">{{ product.price }} تومان</p>
-        </div>
-        {% empty %}
-        <p class="p-6 text-center text-gray-500">محصولی برای نمایش وجود ندارد.</p>
-        {% endfor %}
-    </div>
-
-    <!-- Navigation Buttons -->
-    <button id="prev"
-        class="absolute top-1/2 left-3 -translate-y-1/2 bg-green-700 hover:bg-green-800 text-white p-3 rounded-full shadow-lg transition-colors">
-        ‹
-    </button>
-    <button id="next"
-        class="absolute top-1/2 right-3 -translate-y-1/2 bg-green-700 hover:bg-green-800 text-white p-3 rounded-full shadow-lg transition-colors">
-        ›
-    </button>
-
-    <!-- Indicators -->
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-        {% for product in carousel_products %}
-        <span class="w-3 h-3 bg-gray-300 rounded-full cursor-pointer hover:bg-green-700"></span>
-        {% endfor %}
-    </div>
-</div>
-
-
 
 
 
@@ -74,7 +31,7 @@
          style="background-image: url('{% static "images/pexels-minan1398-793012.jpg" %}')">
     <div class="absolute inset-0 bg-black bg-opacity-40"></div>
     <div class="relative text-center px-4">
-        <h2 class="text-white text-4xl sm:text-5xl md:text-6xl font-bold mb-6 animate-fadeIn">
+        <h2 class=" text-white inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-white-700 hover:bg-red-700 hover:text-white transition">
             گیاهان تازه برای خانه و محیط کار شما
         </h2>
         <a href="#products" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">
@@ -104,104 +61,103 @@
             </div>
         </div>
     </div>
+</section><!-- ✅ دسته‌بندی‌ها -->
+<section id="categories" class="py-14 px-4 text-center bg-white">
+  <h3 class="text-3xl font-bold mb-10 text-gray-800">دسته‌بندی‌ها</h3>
+
+  <div class="flex flex-wrap justify-center gap-5 sm:gap-7">
+    <a href="{% url 'apartment_plants' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گیاهان آپارتمانی
+    </a>
+
+    <a href="{% url 'outdoor_plants' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گیاهان فضای باز
+    </a>
+
+    <a href="{% url 'seasonal_plants' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گیاهان فصلی
+    </a>
+
+    <a href="{% url 'herbal_plants' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گیاهان دارویی و معطر
+    </a>
+
+    <a href="{% url 'cut_flowers' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گل (شاخه‌ای، باکس، دسته)
+    </a>
+
+    <a href="{% url 'gift_flowers' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گل‌های هدیه‌ای
+    </a>
+
+    <a href="{% url 'occasion_flowers' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گل‌های مناسبتی
+    </a>
+
+    <a href="{% url 'shop_pot_landing' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      گلدان‌ها و ملزومات
+    </a>
+
+    <a href="{% url 'gardening_services' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      خدمات ویژه
+    </a>
+
+    <a href="{% url 'gardening_supplies' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      ابزار و ملزومات باغبانی
+    </a>
+
+    <a href="{% url 'combined_gifts' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      هدایای ترکیبی
+    </a>
+
+    <a href="{% url 'decorations' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      دکوراسیون
+    </a>
+
+    <a href="{% url 'discounted_offers' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      تخفیف‌ها
+    </a>
+
+    <a href="{% url 'online_consultation' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      مشاوره آنلاین
+    </a>
+
+    <a href="{% url 'daily_offers' %}" 
+       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
+              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+      پیشنهادات روزانه
+    </a>
+  </div>
 </section>
-<!-- ✅ دسته‌بندی‌ها -->
-<section id="categories" class="py-16 px-6 text-center">
-    <h3 class="text-3xl font-bold mb-10">دسته‌بندی‌ها</h3>
-    <div class="flex flex-wrap justify-center gap-6">
 
-        <a href="{% url 'apartment_plants' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گیاهان آپارتمانی</span>
-        </a>
-
-        <a href="{% url 'outdoor_plants' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گیاهان فضای باز</span>
-        </a>
-
-        <a href="{% url 'seasonal_plants' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گیاهان فصلی</span>
-        </a>
-
-        <a href="{% url 'herbal_plants' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گیاهان دارویی و معطر</span>
-        </a>
-
-        <a href="{% url 'cut_flowers' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url('{% static "images/flower.jpg" %}'); opacity: 100%;"></div>
-            <span class="relative z-10 font-bold shadow-lg w-90 text-lg text-white">گل (شاخه ای، باکس ، دسته)</span>
-        </a>
-
-        <a href="{% url 'gift_flowers' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url('{% static "images/giftflower.jpg" %}'); opacity: 100%;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گل‌های هدیه‌ای</span>
-        </a>
-
-        <a href="{% url 'occasion_flowers' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url('{% static "images/ocassion.jpg" %}'); opacity: 100%;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گل‌های مناسبتی</span>
-        </a>
-
-        <a href="{% url 'shop_pot_landing' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url('{% static "images/flowerpot.jpg" %}'); opacity: 100%;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">گلدان‌ها و ملزومات</span>
-        </a>
-
-        <a href="{% url 'gardening_services' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url('{% static "images/gardenservice.jpg" %}'); opacity: 100%;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">خدمات ویژه</span>
-        </a>
-
-        <a href="{% url 'gardening_supplies' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">ابزار و ملزومات باغبانی</span>
-        </a>
-
-        <a href="{% url 'combined_gifts' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">هدایای ترکیبی</span>
-        </a>
-
-        <a href="{% url 'decorations' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(''); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">دکوراسیون</span>
-        </a>
-
-        <a href="{% url 'discounted_offers' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">تخفیف‌ها</span>
-        </a>
-
-        <a href="{% url 'online_consultation' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(''); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">مشاوره آنلاین</span>
-        </a>
-
-        <a href="{% url 'daily_offers' %}" class="relative bg-white p-6 rounded-2xl shadow-lg w-40 sm:w-48 hover:scale-105 transition transform cursor-pointer overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center rounded-2xl"
-                 style="background-image: url(' '); opacity: 0.6;"></div>
-            <span class="relative z-10 font-bold text-lg text-white">پیشنهادات روزانه</span>
-        </a>
-
-    </div>
-</section>
 
 
 
