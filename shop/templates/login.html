@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,10 +31,10 @@
                 {% endfor %}
             {% endif %}
 
-            <input type="text" name="username" placeholder="ایمیل" class="p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700" required>
-            <input type="password" name="password" placeholder="رمز عبور" class="p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700" required>
+            <input type="text" name="username" placeholder="ایمیل" class="p-3 roundedborder border-rgba(236,72,153,0.2)]  shadow-[0_4px_12px_rgba(128,0,32,0.4)]  rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700" required>
+            <input type="password" name="password" placeholder="رمز عبور" class="p-3 roundedborder border-rgba(236,72,153,0.2)]  shadow-[0_4px_12px_rgba(128,0,32,0.4)]  rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700" required>
 
-            <button type="submit" class="bg-green-700 text-white py-3 rounded-lg font-bold hover:bg-green-800 transition">
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#800020] text-[#800020] justify-center :bg-[#800020]-700 hover: transition duration-300 active:bg-[#800020]-900">
                 ورود
             </button>
         </form>

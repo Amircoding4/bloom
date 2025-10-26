@@ -49,6 +49,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'shop.session_timeout.AutoLogoutMiddleware',
 ]
 
 ROOT_URLCONF = "golfoorooshi.urls"
@@ -150,3 +151,18 @@ REST_FRAMEWORK = {
         'anon': '3/min',
     }
 }
+# انقضای سشن‌ها وقتی مرورگر بسته می‌شود
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+# زمان انقضای سشن بعد از بی‌فعالیتی (بر حسب ثانیه)
+SESSION_COOKIE_AGE = 15 # یعنی 15 دقیقه
+
+# فعال کردن ذخیره زمان آخرین فعالیت کاربر
+SESSION_SAVE_EVERY_REQUEST = True
+
+# افزایش امنیت کوکی‌ها
+#SESSION_COOKIE_SECURE = True          # فقط روی HTTPS ارسال شود
+SESSION_COOKIE_HTTPONLY = True        # جاوااسکریپت نتواند به کوکی دسترسی داشته باشد
+SESSION_COOKIE_SAMESITE = 'Strict'    # از حملات CSRF جلوگیری می‌کند
+
+

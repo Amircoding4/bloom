@@ -1,38 +1,48 @@
 {% load static %}
-<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+<header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-lg bg-white/80 border-b border-gray-200">
+  <div class="max-w-7xl mx-auto z-50 px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
 
     <!-- لوگو -->
     <a href="{% url 'home' %}" class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center text-white shadow-md">سانا</div>
+      <div class="w-10 h-10 rounded-xl bg-[#800020]  flex items-center justify-center text-white text-xs shadow-[0_2px_8px_rgba(128,0,32,0.5)] " style="font-size: 10px;">golasan</div>
       <div class="hidden sm:block">
-        <div class="text-lg font-extrabold">گل‌فروشی سانا</div>
-        <div class="text-xs text-gray-600">گیاهان آرامش شما را در محل زندگیتان امین میکنند</div>
+        <div class="text-lg font-extrabold">
+          گل‌فروشی <span style="font-size: 15px;">گُل</span> <span style="color: #800020; font-weight: 300;">آسان</span>
+        </div>
+        <div class="text-xs text-gray-600" >گیاهان آرامش شما را در محل زندگیتان امین میکنند</div>
       </div>
     </a>
 
     <!-- لینک‌های دسکتاپ -->
     <nav class="hidden md:flex items-center gap-6 text-sm">
-      <a href="{% url 'home' %}#products" class="hover:text-red-700 transition">محصولات</a>
-      <a href="{% url 'home' %}#about" class="hover:text-red-700 transition">درباره ما</a>
-      <a href="{% url 'home' %}#contact" class="hover:text-red-700 transition">تماس</a>
+      <a href="{% url 'home' %}#products" class="hover:text-green-700 transition">محصولات</a>
+      <a href="{% url 'home' %}#about" class="hover:text-green-700 transition">درباره ما</a>
+      <a href="{% url 'home' %}#contact" class="hover:text-green-700 transition">تماس</a>
     </nav>
 
-    <!-- دکمه‌ها و آیکون‌های کاربر دسکتاپ -->
-    <div class="flex items-center gap-3">
+    <!-- دکمه‌ها و منوی همبرگری کنار هم -->
+    <div class="flex items-center gap-[3px] header-buttons">
       {% if user.is_authenticated %}
-        <a href="{% url 'cart' %}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-red-700 text-white shadow hover:scale-105 transition-transform">
+        <a href="{% url 'cart' %}" class="inline-flex items-center px-3 py-2 rounded-lg bg-[#800020]  text-white shadow-[0_2px_8px_rgba(128,0,32,0.5)] hover:scale-105 transition-transform">
           سبد خرید
-          <span class="text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
+          <span class="cart-count text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
+
         </a>
-        <a href="{% url 'logout' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">خروج</a>
+        <a href="{% url 'logout' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#800020] text-[#800020] hover:bg-[#800020] hover:text-white transition">خروج</a>
       {% else %}
-        <a href="{% url 'login' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">ورود</a>
-        <a href="{% url 'register' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition">ثبت‌نام</a>
+        {% if request.resolver_match.url_name != 'register' and request.resolver_match.url_name != 'login' %}
+          <a href="{% url 'login' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition duration-300 active:bg-green-900">ورود</a>
+          <a href="{% url 'register' %}" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#800020] text-[#800020] hover:bg-[#800020] hover:text-white transition">ثبت‌نام</a>
+        {% endif %}
+        <a href="{% url 'guest_cart' %}" class="inline-flex items-center px-3 py-2 rounded-lg bg-[#800020]  text-white shadow hover:scale-105 transition-transform">
+          سبد خرید
+          <span class="cart-count text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
+
+        </a>
       {% endif %}
 
-      <!-- منوی همبرگری موبایل -->
-      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+      <!-- دکمه منوی همبرگری موبایل -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 z-50 transition">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -41,23 +51,37 @@
   </div>
 
   <!-- منوی موبایل -->
-  <div id="mobileNav" class="md:hidden hidden border-t border-gray-100">
-    <div class="px-4 py-3 flex flex-col gap-2">
-      <a href="{% url 'home' %}#products" class="py-2 hover:text-red-700 transition">محصولات</a>
-      <a href="{% url 'home' %}#about" class="py-2 hover:text-red-700 transition">درباره ما</a>
-      <a href="{% url 'home' %}#contact" class="py-2 hover:text-red-700 transition">تماس</a>
-     {% if user.is_authenticated %}
-        <a href="{% url 'cart' %}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-red-700 text-white shadow hover:scale-105 transition-transform">
-          سبد خرید
-          <span class="cart-count text-xs bg-white/20 px-2 rounded">0</span>
-        </a>
-    
+  <div id="mobileNav" class="md:hidden hidden border-t border-gray-100 z-50 relative">
+    <!-- دکمه بستن منو -->
+    <button id="closeBtn" class="absolute top-2 right-2 p-2 rounded-lg hover:bg-gray-200 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
 
+    <div class="px-4 py-3 flex flex-col gap-2 mt-6">
+      <a href="{% url 'home' %}#products" class="py-2 hover:text-green-700 transition">محصولات</a>
+      <a href="{% url 'home' %}#about" class="py-2 hover:text-green-700 transition">درباره ما</a>
+      <a href="{% url 'home' %}#contact" class="py-2 hover:text-green-700 transition">تماس</a>
+
+      {% if user.is_authenticated %}
+      <a href="{% url 'logout' %}" class="py-2 text-red-600 hover:text-red-800 transition">خروج</a>
+        <a href="{% url 'cart' %}" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#800020]  text-white shadow hover:scale-105 transition-transform">
+          سبد خرید 
+          <span class="cart-count text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
+
+        </a>
         
-<a href="{% url 'logout' %}" class="py-2 text-red-600 hover:text-red-800 transition">خروج</a>
       {% else %}
-        <a href="{% url 'login' %}" class="py-2 hover:text-red-700 transition">ورود</a>
-        <a href="{% url 'register' %}" class="py-2 hover:text-red-700 transition">ثبت‌نام</a>
+        {% if request.resolver_match.url_name != 'register' and request.resolver_match.url_name != 'login' %}
+           <a href="{% url 'login' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-700 text-green-700 items-center justify-center hover:bg-[#800020] hover:text-white transition transition active:bg-green-900">ورود</a>
+          <a href="{% url 'register' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#800020] text-[#800020] items-center justify-center hover:bg--[#800020] hover:text-white transition">ثبت‌نام</a>
+        {% endif %}
+        <a href="{% url 'guest_cart' %}" class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#800020] text-white shadow hover:scale-105 transition-transform">
+          سبد خرید
+          <span class="cart-count text-xs bg-white/20 px-2 rounded">{{ cart_count|default:0 }}</span>
+
+        </a>
       {% endif %}
     </div>
   </div>
@@ -65,70 +89,58 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileNav = document.getElementById('mobileNav');
+    const cartCountEls = document.querySelectorAll('.cart-count');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const headerButtons = document.querySelector('.header-buttons');
 
-  menuBtn.addEventListener('click', () => {
-    mobileNav.classList.toggle('hidden');
-
-  });
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-  const cartCountEl = document.querySelector('#cart-count');
-
-  menuBtn.addEventListener('click', () => {
-    mobileNav.classList.toggle('hidden');
-  });
-
-  // تابع برای آپدیت تعداد سبد خرید
-  async function updateCartCount() {
-    try {
-      const response = await fetch("{% url 'cart_count' %}");
-      const data = await response.json();
-      if (cartCountEl) {
-        cartCountEl.textContent = data.count;
-      }
-    } catch (err) {
-      console.error('خطا در بروزرسانی سبد خرید:', err);
+    // باز کردن منوی موبایل
+    if(menuBtn && mobileNav && headerButtons){
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('hidden');
+            headerButtons.classList.add('opacity-0', 'pointer-events-none');
+        });
     }
-  }
 
-  // هر 5 ثانیه یکبار بررسی کن
-  setInterval(updateCartCount, 5000);
-
-  // اولین بار هم فراخوانی کن
-  updateCartCount();
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-
-  menuBtn.addEventListener('click', () => {
-    mobileNav.classList.toggle('hidden');
-  });
-
-  const cartCountEls = document.querySelectorAll('.cart-count');
-
-  async function updateCartCount() {
-    try {
-      const response = await fetch("{% url 'cart_count' %}");
-      const data = await response.json();
-      cartCountEls.forEach(el => {
-        el.textContent = data.count;
-      });
-    } catch (err) {
-      console.error('خطا در بروزرسانی سبد خرید:', err);
+    // بستن منوی موبایل
+    if(closeBtn && mobileNav && headerButtons){
+        closeBtn.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            headerButtons.classList.remove('opacity-0', 'pointer-events-none');
+        });
     }
-  }
 
-  // بروزرسانی اولیه
-  updateCartCount();
+    // گرفتن CSRF Token
+    function getCSRFToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith('csrftoken=')) {
+                    cookieValue = decodeURIComponent(cookie.substring('csrftoken='.length));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
 
-  // بروزرسانی هر 5 ثانیه
-  setInterval(updateCartCount, 5000);
+    // بروزرسانی تعداد سبد خرید به صورت زنده
+    async function updateCartCount() {
+        try {
+            const response = await fetch("{% url 'cart_count' %}");
+            const data = await response.json();
+            cartCountEls.forEach(el => el.textContent = data.count);
+        } catch(err) {
+            console.error('خطا در بروزرسانی سبد خرید:', err);
+        }
+    }
+
+    // آپدیت اولیه و بعد هر 1ثانیه
+    updateCartCount();
+    setInterval(updateCartCount, 1000);
 });
+
 </script>

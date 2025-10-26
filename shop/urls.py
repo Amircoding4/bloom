@@ -1,27 +1,37 @@
 from django.urls import path
 from . import views
+
 from django.conf import settings
 from django.conf.urls.static import static
+from django.urls import path
+from .views_guest import home, about
+
+from .views_products import product_list, product_detail
+
 
 urlpatterns = [
     # صفحه اصلی
     path('', views.home, name='home'),
 
     # احراز هویت
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.logout_view, name='logout'),
-    path('register/', views.register_view, name='register'),
+ 
 
     # محصولات و جزئیات
-    path('product/<int:product_id>/', views.product_detail, name='product_detail'),
+    path('product/<int:product_id>/', product_detail, name='product_detail'),
 
     # سبد خرید
     path('add-to-cart/<int:product_id>/', views.add_to_cart_ajax, name='add_to_cart_ajax'),
-    path('cart/', views.cart_view, name='cart'),
-    path('cart/increase/<int:product_id>/', views.cart_increase, name='cart_increase'),
-    path('cart/decrease/<int:product_id>/', views.cart_decrease, name='cart_decrease'),
-    path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
+    path("", home, name="home"),
+    path("about/", about, name="about"),
+    path("signup/", views.register_view, name="register"),
+    path("login/", views.login_view, name="login"),
+    path("logout/", views.logout_view, name="logout"),
+    path("products/", product_list, name="product_list"),
+    path("products/<int:product_id>/", product_detail, name="product_detail"),
+    path("cart/", views.cart_view, name="cart"),
     path('cart/count/', views.cart_count, name='cart_count'),
+    path("cart/add/<int:product_id>/", views.add_to_cart_ajax, name="add_to_cart"),
+    path("cart/remove/<int:product_id>/", views.cart_remove, name="remove_from_cart"),
 
     #سبد کاربر مهمان
    path('guest-cart/', views.guest_cart_view, name='guest_cart'),

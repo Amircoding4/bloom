@@ -30,140 +30,207 @@
 <section id="hero" class="relative h-screen bg-cover bg-center bg-fixed flex items-center justify-center" 
          style="background-image: url('{% static "images/pexels-minan1398-793012.jpg" %}')">
     <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-    <div class="relative text-center px-4">
-        <h2 class=" text-white inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-700 text-white-700 hover:bg-red-700 hover:text-white transition">
-            گیاهان تازه برای خانه و محیط کار شما
-        </h2>
-        <a href="#products" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">
-            مشاهده محصولات
-        </a>
-    </div>
+   <div class="relative text-center px-4 flex flex-col items-center gap-4">
+    <h2 class="text-white inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rgba(236,72,153,0.2)]-700 text-white-700">
+        گیاهان تازه برای خانه و محیط کار شما
+    </h2>
+    <a href="#products" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">
+        مشاهده محصولات
+    </a>
+</div>
+غ
 </section>
 
 
-<!-- ✅ چرا ما؟ -->
-<section id="why-us" class="relative py-20 bg-cover bg-center text-center text-white"style="background-image: url('{% static "images/1385562.png" %}')">
-    <div class="absolute inset-0 bg-green-900 bg-opacity-60"></div>
-    <div class="relative z-10">
-        <h3 class="text-3xl font-bold mb-10">چرا ما را انتخاب کنید؟</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
-            <div class="bg-green-700 bg-opacity-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-                <h4 class="text-xl font-bold mb-2">کیفیت بالا</h4>
-                <p>گیاهان تازه و مقاوم با مراقبت استاندارد برای شما.</p>
-            </div>
-            <div class="bg-green-700 bg-opacity-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-                <h4 class="text-xl font-bold mb-2">ارسال سریع</h4>
-                <p>ارسال سریع به سراسر کشور با بسته‌بندی مطمئن.</p>
-            </div>
-            <div class="bg-green-700 bg-opacity-50 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-                <h4 class="text-xl font-bold mb-2">پشتیبانی ۲۴ ساعته</h4>
-                <p>تیم ما همیشه آماده پاسخگویی به سوالات شماست.</p>
-            </div>
-        </div>
-    </div>
-</section><!-- ✅ دسته‌بندی‌ها -->
 <section id="categories" class="py-14 px-4 text-center bg-white">
-  <h3 class="text-3xl font-bold mb-10 text-gray-800">دسته‌بندی‌ها</h3>
+  <h3 class="text-3xl font-light mb-10 text-gray-800">دسته‌بندی‌ها</h3>
 
-  <div class="flex flex-wrap justify-center gap-5 sm:gap-7">
+  <!-- کارت‌ها: در موبایل اسکرول افقی، در دسکتاپ شبکه -->
+  <div class="
+    flex overflow-x-auto gap-3 pb-4 scrollbar-hide
+    sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:pb-0
+  ">
     <a href="{% url 'apartment_plants' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گیاهان آپارتمانی
     </a>
 
     <a href="{% url 'outdoor_plants' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گیاهان فضای باز
     </a>
 
     <a href="{% url 'seasonal_plants' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گیاهان فصلی
     </a>
 
     <a href="{% url 'herbal_plants' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گیاهان دارویی و معطر
     </a>
 
     <a href="{% url 'cut_flowers' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گل (شاخه‌ای، باکس، دسته)
     </a>
 
     <a href="{% url 'gift_flowers' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گل‌های هدیه‌ای
     </a>
 
     <a href="{% url 'occasion_flowers' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گل‌های مناسبتی
     </a>
 
     <a href="{% url 'shop_pot_landing' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       گلدان‌ها و ملزومات
     </a>
 
     <a href="{% url 'gardening_services' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       خدمات ویژه
     </a>
 
     <a href="{% url 'gardening_supplies' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       ابزار و ملزومات باغبانی
     </a>
 
     <a href="{% url 'combined_gifts' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       هدایای ترکیبی
     </a>
 
     <a href="{% url 'decorations' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       دکوراسیون
     </a>
 
     <a href="{% url 'discounted_offers' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       تخفیف‌ها
     </a>
 
     <a href="{% url 'online_consultation' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       مشاوره آنلاین
     </a>
 
     <a href="{% url 'daily_offers' %}" 
-       class="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 w-40 sm:w-48 font-medium 
-              transition-all duration-300 hover:border-pink-500 hover:text-pink-600 hover:shadow-[0_0_12px_rgba(236,72,153,0.2)]">
+       class="flex-shrink-0 border border-transparent text-white rounded-lg 
+          px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-base font-medium 
+          bg-[#800020] 
+          shadow-[0_4px_12px_rgba(128,0,32,0.4)] 
+          hover:bg-[#a00030] 
+          hover:shadow-[0_4px_12px_rgba(160,0,48,0.5)]
+          transition-all duration-300">
       پیشنهادات روزانه
     </a>
   </div>
 </section>
 
+<!-- حذف نوار اسکرول برای موبایل -->
+<style>
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 
 
 
+
+
+<div id="fakereviews-container">{% include 'fakereviews.html' %}</div>
 <!-- ✅ CTA آموزشی -->
 <section class="py-16 px-6 text-center">
-    <h3 class="text-3xl font-bold mb-6">راهنمایی و نگه‌داری</h3>
+    <h3 class="text-3xl font-light mb-6">راهنمایی و نگه‌داری</h3>
     <div class="flex flex-wrap justify-center gap-6">
         <a href="{% url 'design_guide' %}" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">راهنمای دیزاین محل زندگی</a>
         <a href="{% url 'care_guide' %}" class="bg-green-700 text-white py-3 px-6 rounded-lg font-bold hover:bg-green-800 transition">دستورالعمل نگه‌داری گیاهان</a>
@@ -172,31 +239,101 @@
 
 <!-- ✅ محصولات شاخص -->
 <!-- ✅ محصولات شاخص -->
-<section id="products" class="py-16 px-6 text-center bg-green-50">
-    <h3 class="text-3xl font-bold mb-10">محصولات محبوب</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {% for product in products %}
-        <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col hover:translate-y-[-5px] hover:shadow-2xl transition transform">
-            {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
-            {% else %}
-                <img src="{% static 'default.png' %}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
-            {% endif %}
-            <div class="p-4 sm:p-5 flex flex-col flex-grow">
-                <h4 class="text-lg font-bold mb-1">{{ product.name }}</h4>
-                <p class="text-gray-600 mb-2 flex-grow">{{ product.description|truncatewords:15 }}</p>
-                <a href="{% url 'product_detail' product.id %}" 
-   class="bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition">
-   مشاهده محصول
-</a>
+<!-- ✅ پیام سراسری بالای صفحه -->
+<div id="global-cart-message" 
+     class="fixed top-4 left-1/2 -translate-x-1/2 bg-green-700 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-500 z-50">
+</div>
 
+<section id="products" class="py-16 px-6 text-center bg-green-50">
+  <h3 class="text-3xl font-light mb-10">محصولات محبوب</h3>
+
+  <div class="max-w-6xl mx-auto">
+    <!-- دسکتاپ -->
+    <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {% for product in products %}
+      <div class="bg-white rounded-2xl border border-transparent overflow-hidden flex flex-col
+                  shadow-[0_4px_12px_rgba(128,0,32,0.3)]
+                  hover:translate-y-[-5px] hover:shadow-[0_6px_18px_rgba(128,0,32,0.5)]
+                  transition-transform duration-300">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+        {% else %}
+          <img src="{% static 'default.png' %}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+        {% endif %}
+        <div class="p-4 sm:p-5 flex flex-col flex-grow">
+          <h4 class="text-lg font-bold mb-1">{{ product.name }}</h4>
+          <p class="text-gray-600 mb-2 flex-grow text-sm">{{ product.description|truncatewords:15 }}</p>
+          <div class="flex justify-between items-center mb-3 text-gray-700 text-sm font-light">
+            <span>{{ product.price }} تومان</span>
+            <span>{{ product.notes }}</span>
+          </div>
+          <div class="flex gap-2">
+            <a href="{% url 'product_detail' product.id %}" 
+               class="flex-1 bg-[#800020] text-white py-2 rounded-lg font-light text-center
+                      shadow-[0_2px_8px_rgba(128,0,32,0.5)]
+                      hover:bg-[#a00030] hover:shadow-[0_4px_12px_rgba(160,0,48,0.6)]
+                      transition-all duration-300">
+              مشاهده
+            </a>
+
+            <div class="flex-1">
+              <button type="button" class="add-to-cart-btn md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition duration-300 active:bg-green-900"
+                      data-url="{% url 'add_to_cart_ajax' product.id %}"
+                      data-product-id="{{ product.id }}"
+                      data-product-name="{{ product.name }}">
+                افزودن
+              </button>
             </div>
+          </div>
         </div>
-        {% empty %}
-        <p>محصولی برای نمایش وجود ندارد.</p>
-        {% endfor %}
+      </div>
+      {% endfor %}
     </div>
+
+    <!-- موبایل -->
+    <div class="md:hidden flex gap-4 overflow-x-auto py-2 px-1">
+      {% for product in products %}
+      <div class="min-w-[220px] bg-white rounded-2xl border border-transparent flex-shrink-0 flex flex-col
+                  shadow-[0_4px_12px_rgba(128,0,32,0.3)]
+                  hover:translate-y-[-5px] hover:shadow-[0_6px_18px_rgba(128,0,32,0.5)]
+                  transition-transform duration-300">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-40 object-cover rounded-t-2xl">
+        {% else %}
+          <img src="{% static 'default.png' %}" alt="{{ product.name }}" class="w-full h-40 object-cover rounded-t-2xl">
+        {% endif %}
+        <div class="p-3 flex flex-col flex-grow">
+          <h4 class="text-sm font-bold mb-1">{{ product.name }}</h4>
+          <p class="text-gray-600 mb-1 text-xs flex-grow">{{ product.description|truncatewords:10 }}</p>
+          <div class="flex justify-between items-center mb-2 text-gray-700 text-xs font-light">
+            <span>{{ product.price }} تومان</span>
+          </div>
+          <div class="flex gap-1">
+            <a href="{% url 'product_detail' product.id %}" 
+               class="flex-1 bg-[#800020] text-white py-2 rounded-lg font-light text-center
+                  shadow-[0_2px_8px_rgba(128,0,32,0.5)]
+                  hover:bg-[#a00030] hover:shadow-[0_4px_12px_rgba(160,0,48,0.6)]
+                  transition-all duration-300">
+              مشاهده
+            </a>
+            <div class="flex-1">
+              <button type="button" class="add-to-cart-btn md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition duration-300 active:bg-green-900"
+                      data-url="{% url 'add_to_cart_ajax' product.id %}"
+                      data-product-id="{{ product.id }}"
+                      data-product-name="{{ product.name }}">
+                افزودن
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
+
+
+
 
 
 <!-- ✅ فرم عضویت -->
@@ -213,100 +350,149 @@
 {% include 'footer.html' %}
 
 <!-- ✅ JS منوی همبرگری -->
+<!-- ✅ پیام سراسری بالای صفحه -->
+<div id="global-cart-message" class="fixed top-4 left-1/2 -translate-x-1/2 bg-green-700 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-500 z-50"></div>
+
 <script>
-const btn = document.getElementById('menu-btn');
-const menu = document.getElementById('menu');
-if(btn && menu){
-    btn.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-    });
-}
-</script>
-<script>
-const track = document.getElementById('carousel-track');
-const prevBtn = document.getElementById('prev');
-const nextBtn = document.getElementById('next');
-const items = document.querySelectorAll('.carousel-item');
-const totalItems = items.length;
+document.addEventListener("DOMContentLoaded", function () {
 
-let currentIndex = 0;
-let isDragging = false;
-let startPos = 0;
-let currentTranslate = 0;
-let prevTranslate = 0;
-let animationID;
+    // ------------------------------
+    // 1️⃣ دکمه منوی همبرگری
+    // ------------------------------
+   
 
-// تابع برای رفتن به اسلاید مشخص
-function goToSlide(index) {
-    if (index < 0) index = totalItems - 1;
-    if (index >= totalItems) index = 0;
-    currentIndex = index;
-    const offset = -index * track.offsetWidth;
-    track.style.transform = `translateX(${offset}px)`;
-}
-
-// دکمه‌ها
-prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-
-// حرکت خودکار
-let autoSlide = setInterval(() => {
-    goToSlide(currentIndex + 1);
-}, 3000);
-
-// توقف خودکار هنگام hover
-track.addEventListener('mouseenter', () => clearInterval(autoSlide));
-track.addEventListener('mouseleave', () => {
-    autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3000);
-});
-
-// Drag & Swipe برای موبایل و موس
-track.addEventListener('mousedown', dragStart);
-track.addEventListener('touchstart', dragStart);
-
-track.addEventListener('mouseup', dragEnd);
-track.addEventListener('mouseleave', dragEnd);
-track.addEventListener('touchend', dragEnd);
-
-track.addEventListener('mousemove', dragMove);
-track.addEventListener('touchmove', dragMove);
-
-function dragStart(e) {
-    isDragging = true;
-    startPos = getPositionX(e);
-    track.style.transition = 'none';
-}
-
-function dragMove(e) {
-    if (!isDragging) return;
-    const currentPosition = getPositionX(e);
-    const diff = currentPosition - startPos;
-    track.style.transform = `translateX(${prevTranslate + diff}px)`;
-}
-
-function dragEnd() {
-    if (!isDragging) return;
-    isDragging = false;
-    const movedBy = currentTranslate - prevTranslate;
-
-    if (currentTranslate - prevTranslate < -100) {
-        goToSlide(currentIndex + 1);
-    } else if (currentTranslate - prevTranslate > 100) {
-        goToSlide(currentIndex - 1);
-    } else {
-        goToSlide(currentIndex);
+    // ------------------------------
+    // 2️⃣ AJAX افزودن به سبد خرید با پیام بالای صفحه
+    // ------------------------------
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            document.cookie.split(";").forEach(cookie => {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            });
+        }
+        return cookieValue;
     }
-    prevTranslate = -currentIndex * track.offsetWidth;
-    track.style.transition = 'transform 0.5s ease-in-out';
-}
 
-function getPositionX(e) {
-    return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
-}
+    const addButtons = document.querySelectorAll(".add-to-cart-btn");
+    const globalMessage = document.getElementById("global-cart-message");
 
-// اندازه مجدد (Responsive)
-window.addEventListener('resize', () => goToSlide(currentIndex));
+    addButtons.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault(); // جلوگیری از رفتن به صفحه جدید
+
+            const url = btn.dataset.url;
+            const productName = btn.dataset.productName || "محصول";
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: `quantity=1`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    globalMessage.textContent = `${productName} به سبد خرید اضافه شد! تعداد: ${data.quantity}`;
+                    globalMessage.classList.remove("bg-red-600");
+                    globalMessage.classList.add("bg-green-700");
+                } else {
+                    globalMessage.textContent = data.error || "خطا در افزودن محصول";
+                    globalMessage.classList.remove("bg-green-700");
+                    globalMessage.classList.add("bg-red-600");
+                }
+
+                // نمایش پیام بالای صفحه
+                globalMessage.classList.add("opacity-100", "pointer-events-auto");
+                setTimeout(() => {
+                    globalMessage.classList.remove("opacity-100", "pointer-events-auto");
+                }, 2500);
+            })
+            .catch(err => {
+                console.error(err);
+                globalMessage.textContent = "خطا در ارتباط با سرور";
+                globalMessage.classList.remove("bg-green-700");
+                globalMessage.classList.add("bg-red-600");
+                globalMessage.classList.add("opacity-100", "pointer-events-auto");
+                setTimeout(() => {
+                    globalMessage.classList.remove("opacity-100", "pointer-events-auto");
+                }, 2500);
+            });
+        });
+    });
+
+    // ------------------------------
+    // 3️⃣ اسکرول افقی موبایل محصولات
+    // ------------------------------
+    const carouselTrack = document.getElementById('products-carousel');
+    if(carouselTrack){
+        const items = carouselTrack.querySelectorAll('.carousel-item');
+        const totalItems = items.length;
+        let currentIndex = 0;
+        let isDragging = false;
+        let startPos = 0;
+        let prevTranslate = 0;
+
+        function goToSlide(index){
+            if(index < 0) index = totalItems - 1;
+            if(index >= totalItems) index = 0;
+            currentIndex = index;
+            const offset = -index * carouselTrack.offsetWidth;
+            carouselTrack.style.transform = `translateX(${offset}px)`;
+        }
+
+        // Drag & Swipe
+        carouselTrack.addEventListener('mousedown', dragStart);
+        carouselTrack.addEventListener('touchstart', dragStart);
+        carouselTrack.addEventListener('mouseup', dragEnd);
+        carouselTrack.addEventListener('mouseleave', dragEnd);
+        carouselTrack.addEventListener('touchend', dragEnd);
+        carouselTrack.addEventListener('mousemove', dragMove);
+        carouselTrack.addEventListener('touchmove', dragMove);
+
+        function dragStart(e){
+            isDragging = true;
+            startPos = getPositionX(e);
+            carouselTrack.style.transition = 'none';
+        }
+        function dragMove(e){
+            if(!isDragging) return;
+            const currentPosition = getPositionX(e);
+            const diff = currentPosition - startPos;
+            carouselTrack.style.transform = `translateX(${prevTranslate + diff}px)`;
+        }
+        function dragEnd(){
+            if(!isDragging) return;
+            isDragging = false;
+            const movedBy = prevTranslate - (-currentIndex * carouselTrack.offsetWidth);
+            if(movedBy < -50) goToSlide(currentIndex + 1);
+            else if(movedBy > 50) goToSlide(currentIndex - 1);
+            else goToSlide(currentIndex);
+            prevTranslate = -currentIndex * carouselTrack.offsetWidth;
+            carouselTrack.style.transition = 'transform 0.5s ease-in-out';
+        }
+        function getPositionX(e){
+            return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+        }
+
+        // Auto slide
+        let autoSlide = setInterval(()=> goToSlide(currentIndex +1), 3000);
+        carouselTrack.addEventListener('mouseenter', ()=> clearInterval(autoSlide));
+        carouselTrack.addEventListener('mouseleave', ()=> autoSlide = setInterval(()=> goToSlide(currentIndex+1), 3000));
+
+        // Resize
+        window.addEventListener('resize', () => goToSlide(currentIndex));
+    }
+
+});
 </script>
+
+
+
+
 
 
 </body>
