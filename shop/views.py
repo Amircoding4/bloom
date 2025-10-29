@@ -379,7 +379,13 @@ def herbal_plants(request):
     return render(request, 'categories/herbal-plants.html')
 
 def occasion_flowers(request):
-    return render(request, 'categories/occasion-flowers.html')
+    context = {
+        "birthday_products": Product.objects.filter(category__slug='birthday'),
+        "box_products": Product.objects.filter(category__slug='box'),
+        "funeral_products": Product.objects.filter(category__slug='funeral'),
+    }
+    return render(request, 'categories/occasion-flowers.html', context)
+
 
 def online_consultation(request):
     return render(request, 'categories/online-consultation.html')

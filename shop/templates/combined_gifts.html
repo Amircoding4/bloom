@@ -1,0 +1,254 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدایای ترکیبی</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* نوار انتخاب محصولات */
+#selected-items-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #ddd;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- ناوبار -->
+<div id="header-container" class="fixed top-0 left-0 right-0 z-50 bg-white shadow h-16">
+    {% include 'header.html' %}
+</div>
+
+<!-- نوار انتخاب محصولات -->
+<div id="selected-items-bar" class="fixed left-0 right-0 top-20px h-30 z-40">
+    <div id="total-price" class="font-bold ml-auto whitespace-nowrap">مجموع: 0 تومان</div>
+</div>
+
+<!-- محتوای اصلی -->
+<div id="main-content" class="px-4">
+
+    <!-- جعبه‌های هدیه -->
+    <div class="container mx-auto mt-6">
+        <h3 class="text-center text-xl font-bold mb-6">جعبه‌ی هدیه‌ات رو انتخاب کن 🎁</h3>
+        <div id="gift-box-section" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {% for gift in combined_gifts %}
+                {% for box in gift.boxes.all %}
+                    <div class="bg-white rounded-lg shadow cursor-pointer hover:scale-105 transition transform" 
+                        onclick="selectBox('{{ box.id }}','{{ box.name }}','{{ box.image_url }}', {{ box.price }})">
+                        <img src="{{ box.image_url }}" alt="{{ box.name }}" class="w-full h-40 object-cover rounded-t-lg">
+                        <div class="p-2 text-center">
+                            <h6 class="text-sm font-semibold">{{ box.name }}</h6>
+                            <p class="text-blue-600 text-xs">{{ box.price }} تومان</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <!-- دکمه افزودن دسته -->
+        <div class="text-center mt-6">
+            <button onclick="openCategoryModal()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">
+                افزودن دسته جدید +
+            </button>
+        </div>
+    </div>
+
+    <!-- ویترین محصولات دسته‌ها -->
+    <div id="category-products" class="container mx-auto mt-6 space-y-6"></div>
+
+</div>
+
+<!-- Modal انتخاب دسته -->
+<div id="categoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-lg p-6 w-80">
+        <h2 class="text-lg font-bold mb-4 text-center">انتخاب دسته</h2>
+        <div class="flex flex-col gap-2 items-center">
+            <button class="border border-blue-500 text-blue-500 py-2 px-4 rounded w-full" onclick="loadCategory('chocolate')">🍫 شکلات‌ها</button>
+            <button class="border border-green-500 text-green-500 py-2 px-4 rounded w-full" onclick="loadCategory('flower')">🌸 گل‌ها</button>
+            <button class="border border-red-500 text-red-500 py-2 px-4 rounded w-full" onclick="loadCategory('doll')">🧸 عروسک‌ها</button>
+            <button class="mt-3 bg-gray-300 py-2 px-4 rounded w-full" onclick="closeCategoryModal()">بستن</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const selectedBar = document.getElementById("selected-items-bar");
+const totalPriceElem = document.getElementById("total-price");
+const categorySection = document.getElementById("category-products");
+const mainContent = document.getElementById("main-content");
+
+const addedCategories = new Set();
+const selectedProducts = new Map();
+
+// تنظیم موقعیت نوار انتخاب و padding محتوا
+window.addEventListener('DOMContentLoaded', () => {
+    const navbarHeight = document.getElementById('header-container').offsetHeight;
+    const selectedBarHeight = selectedBar.offsetHeight;
+    selectedBar.style.top = navbarHeight + 'px';
+    mainContent.style.paddingTop = (navbarHeight + selectedBarHeight + 16) + 'px';
+});
+
+function openCategoryModal() { document.getElementById('categoryModal').classList.remove('hidden'); }
+function closeCategoryModal() { document.getElementById('categoryModal').classList.add('hidden'); }
+
+function selectBox(id, name, image, price) {
+    addSelectedItem({id, name, image, price, quantity: 1});
+    addToCart(id);
+}
+
+function addSelectedItem(product) {
+    if (selectedProducts.has(product.id)) {
+        selectedProducts.get(product.id).quantity++;
+        updateSelectedItem(product.id);
+    } else {
+        selectedProducts.set(product.id, product);
+        const item = document.createElement("div");
+        item.classList.add("flex","flex-col","items-center","bg-white","rounded","p-1","min-w-[80px]","text-center","border");
+        item.id = "selected-" + product.id;
+        item.innerHTML = `
+            <img src="${product.image}" class="w-12 h-12 object-cover rounded mb-1">
+            <span class="text-xs font-semibold">${product.name}</span>
+            <span class="text-blue-600 text-xs">${product.price} تومان</span>
+            <span class="text-[10px] quantity">تعداد: ${product.quantity}</span>
+            <div class="flex gap-1 mt-1">
+                <button class="bg-green-500 text-white text-[10px] px-1 rounded" onclick="increaseQuantity(${product.id})">+</button>
+                <button class="bg-yellow-400 text-white text-[10px] px-1 rounded" onclick="decreaseQuantity(${product.id})">-</button>
+                <button class="bg-red-500 text-white text-[10px] px-1 rounded" onclick="removeItem(${product.id})">حذف</button>
+            </div>
+        `;
+        selectedBar.appendChild(item);
+    }
+    updateTotalPrice();
+}
+
+function updateSelectedItem(id) {
+    const product = selectedProducts.get(id);
+    const elem = document.getElementById("selected-" + id);
+    if(elem) elem.querySelector(".quantity").innerText = "تعداد: " + product.quantity;
+    updateTotalPrice();
+}
+
+function updateTotalPrice() {
+    let total = 0;
+    selectedProducts.forEach(p => total += p.price * p.quantity);
+    totalPriceElem.innerText = "مجموع: " + total + " تومان";
+}
+
+function loadCategory(category) {
+    if (addedCategories.has(category)) return;
+    closeCategoryModal();
+    fetch(`/combined_gifts/load-products/?category=${category}`)
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.success && data.products.length>0){
+            addedCategories.add(category);
+            const categoryDiv = document.createElement("div");
+            categoryDiv.classList.add("space-y-2");
+
+            const title = document.createElement("h5");
+            title.classList.add("text-center","font-bold");
+            title.innerText = "محصولات دسته " + category;
+
+            const row = document.createElement("div");
+            row.classList.add("flex","gap-4","overflow-x-auto","pb-2");
+
+            data.products.forEach(p=>{
+                const card = document.createElement("div");
+                card.className = "flex-none w-36 bg-white rounded shadow p-2";
+                card.innerHTML = `
+                    <img src="${p.image}" class="w-full h-28 object-cover rounded mb-1">
+                    <h6 class="text-sm font-semibold">${p.name}</h6>
+                    <p class="text-blue-600 text-xs">${p.price} تومان</p>
+                    <button class="bg-blue-500 text-white text-xs py-1 px-2 rounded w-full mt-1">افزودن به سبد</button>
+                `;
+                card.querySelector("button").addEventListener("click", ()=>{
+                    addSelectedItem({id:p.id, name:p.name, image:p.image, price:p.price, quantity:1});
+                    addToCart(p.id);
+                });
+                row.appendChild(card);
+            });
+
+            categoryDiv.appendChild(title);
+            categoryDiv.appendChild(row);
+            categorySection.appendChild(categoryDiv);
+        }
+    });
+}
+
+// --- AJAX هماهنگ با URLهای Django ---
+function addToCart(id){
+    const url = userIsAuthenticated ? `/cart/add/${id}/` : `/guest-cart/add/${id}/`;
+    fetch(url,{method:"POST", headers:{"X-CSRFToken":getCookie("csrftoken")}});
+}
+
+function increaseQuantity(id){
+    const url = userIsAuthenticated ? `/cart/add/${id}/` : `/guest-cart/increase/${id}/`;
+    fetch(url,{method:"POST", headers:{"X-CSRFToken":getCookie("csrftoken")}})
+    .then(res=>res.json()).then(data=>{
+        if(data.success){
+            selectedProducts.get(id).quantity = data.quantity;
+            updateSelectedItem(id);
+        }
+    });
+}
+
+function decreaseQuantity(id){
+    const url = userIsAuthenticated ? `/cart/decrease/${id}/` : `/guest-cart/decrease/${id}/`;
+    fetch(url,{method:"POST", headers:{"X-CSRFToken":getCookie("csrftoken")}})
+    .then(res=>res.json()).then(data=>{
+        if(data.success){
+            if(data.quantity>0){
+                selectedProducts.get(id).quantity = data.quantity;
+                updateSelectedItem(id);
+            } else removeItem(id);
+        }
+    });
+}
+
+function removeItem(id){
+    const url = userIsAuthenticated ? `/cart/remove/${id}/` : `/guest-cart/remove/${id}/`;
+    fetch(url,{method:"POST", headers:{"X-CSRFToken":getCookie("csrftoken")}})
+    .then(res=>res.json()).then(data=>{
+        if(data.success){
+            selectedProducts.delete(id);
+            const elem = document.getElementById("selected-"+id);
+            if(elem) elem.remove();
+            updateTotalPrice();
+        }
+    });
+}
+
+function getCookie(name){
+    let cookieValue=null;
+    if(document.cookie && document.cookie!==''){
+        const cookies=document.cookie.split(';');
+        for(let i=0;i<cookies.length;i++){
+            const cookie=cookies[i].trim();
+            if(cookie.substring(0,name.length+1)===name+'='){
+                cookieValue=decodeURIComponent(cookie.substring(name.length+1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// وضعیت کاربر
+const userIsAuthenticated = {{ request.user.is_authenticated|yesno:"true,false" }};
+// مشاهده محصول (می‌توان برای صفحه جزئیات لینک شود)
+function viewProduct(id) {
+    window.location.href = `/products/${id}/`;
+}
+</script>
+
+</body>
+</html>

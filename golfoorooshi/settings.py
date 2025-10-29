@@ -37,9 +37,14 @@ INSTALLED_APPS = [
     'shop',
     'rest_framework',
     'comments',
+    'django.contrib.sites',
+    'django.contrib.sitemaps',
+    'combined_gifts',
     
 
 ]
+SITE_ID = 1
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -57,7 +62,7 @@ ROOT_URLCONF = "golfoorooshi.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        'DIRS': [BASE_DIR / 'shop' / 'templates'], 
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
