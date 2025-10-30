@@ -1,0 +1,89 @@
+
+<!-- product_card.html -->
+{% load static %}<div class="bg-white rounded-2xl border border-transparent overflow-hidden flex flex-col
+            shadow-[0_4px_12px_rgba(128,0,32,0.3)]
+            hover:translate-y-[-5px] hover:shadow-[0_6px_18px_rgba(128,0,32,0.5)]
+            transition-transform duration-300 carousel-item">
+  {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+  {% else %}
+    <img src="{% static 'default.png' %}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+  {% endif %}
+
+  <div class="p-4 sm:p-5 flex flex-col flex-grow">
+    <h4 class="text-lg font-bold mb-1">{{ product.name }}</h4>
+    <p class="text-gray-600 mb-2 flex-grow text-sm">{{ product.description|truncatewords:15 }}</p>
+    <div class="flex justify-between items-center mb-3 text-gray-700 text-sm font-light">
+      <span>{{ product.price }} تومان</span>
+      <span>{{ product.notes }}</span>
+    </div>
+    <div class="flex gap-2">
+      <a href="{% url 'product_detail' product.id %}" 
+         class="flex-1 bg-[#800020] text-white py-2 rounded-lg font-light text-center
+                shadow-[0_2px_8px_rgba(128,0,32,0.5)]
+                hover:bg-[#a00030] hover:shadow-[0_4px_12px_rgba(160,0,48,0.6)]
+                transition-all duration-300">
+        مشاهده
+      </a>
+      <div class="flex-1">
+        <button type="button" class="add-to-cart-btn md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition duration-300 active:bg-green-900"
+                data-url="{% url 'add_to_cart_ajax' product.id %}"
+                data-product-id="{{ product.id }}"
+                data-product-name="{{ product.name }}">
+          افزودن
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const addButtons = document.querySelectorAll(".add-to-cart-btn");
+    const globalMessage = document.getElementById("global-cart-message");
+
+    addButtons.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = btn.dataset.url;
+            const productName = btn.dataset.productName || "محصول";
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: `quantity=1`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    globalMessage.textContent = `${productName} به سبد خرید اضافه شد! تعداد: ${data.quantity}`;
+                    globalMessage.classList.remove("bg-red-600");
+                    globalMessage.classList.add("bg-green-700");
+                } else {
+                    globalMessage.textContent = data.error || "خطا در افزودن محصول";
+                    globalMessage.classList.remove("bg-green-700");
+                    globalMessage.classList.add("bg-red-600");
+                }
+                globalMessage.classList.add("opacity-100", "pointer-events-auto");
+                setTimeout(() => {
+                    globalMessage.classList.remove("opacity-100", "pointer-events-auto");
+                }, 2500);
+            });
+        });
+    });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            document.cookie.split(";").forEach(cookie => {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            });
+        }
+        return cookieValue;
+    }
+});
+</script>

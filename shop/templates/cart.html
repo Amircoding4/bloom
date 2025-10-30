@@ -1,42 +1,161 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سبد خرید - گل‌فروشی سبز</title>
+
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+    #map { height: 300px; border-radius: 0.5rem; }
+    .animate-update {
+        animation: highlight 0.3s ease-in-out;
+    }
+    @keyframes highlight {
+        0% { background-color: #d1fae5; }
+        100% { background-color: transparent; }
+    }
+</style>
 </head>
-<body class="bg-green-50">
+<body class="bg-green-50 font-sans">
 
 {% include 'header.html' %}
 
-<div class="max-w-5xl mx-auto py-16 px-8">
-    <h1 class="text-3xl pt-28 font-bold mb-6 text-center">سبد خرید شما</h1>
+<div class="max-w-5xl mx-auto py-16 px-6">
+    <h1 class="text-3xl font-bold mb-8 text-center">سبد خرید شما</h1>
 
-    {% if cart_items %}
-        {% for item in cart_items %}
-            <div class="bg-white p-4 rounded shadow flex justify-between items-center mb-4">
-                <div>
-                    <p class="font-bold">{{ item.product.name }}</p>
-                    <p>{{ item.total_price }} تومان</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <a href="{% url 'cart_decrease' item.id %}" class="bg-green-700 text-white px-3 py-1 rounded">-</a>
-                    <span>{{ item.quantity }}</span>
-                    <a href="{% url 'cart_increase' item.id %}" class="bg-green-700 text-white px-3 py-1 rounded">+</a>
-                    <a href="{% url 'cart_remove' item.id %}" class="bg-red-600 text-white px-3 py-1 rounded">🗑️</a>
-                </div>
+<div class="container mx-auto p-4">
+
+  {% if cart_items %}
+    <div class="space-y-4" id="cart-items-container">
+
+      {% for item in cart_items %}
+        <div id="item-{{ item.product.id }}" class="flex justify-between items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition">
+          <div class="flex items-center gap-4">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="w-16 h-16 object-cover rounded">
+            <div>
+              <p class="font-semibold text-gray-800">{{ item.product.name }}</p>
+              <p class="text-gray-600">{{ item.total_price }} تومان</p>
             </div>
-        {% endfor %}
-
-        <div class="text-right font-bold text-xl mt-4">
-            جمع کل: {{ total_price }} تومان
+          </div>
+          <div class="flex gap-2 items-center">
+            <!-- دکمه ها با AJAX POST -->
+            <button onclick="updateCart('{% url 'cart_increase' item.product_id %}', 'increase', {{ item.product.id }})" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded transition">+</button>
+            <span id="quantity-{{ item.product.id }}" class="px-3 py-1 bg-gray-100 rounded">{{ item.quantity }}</span>
+            <button onclick="updateCart('{% url 'cart_decrease' item.product.id %}', 'decrease', {{ item.product.id }})" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded transition">-</button>
+            <button onclick="updateCart('{% url 'cart_remove' item.product.id %}', 'remove', {{ item.product.id }})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition">🗑️ حذف</button>
+          </div>
         </div>
-    {% else %}
-        <p class="text-center text-gray-600 mt-12">سبد خرید شما خالی است 🌿</p>
+      {% endfor %}
+
+    </div>
+
+    <div class="text-right font-bold text-xl mt-6 mb-6">
+      جمع کل: <span id="total-price">{{ total_price }}</span> تومان
+    </div>
+
+    <!-- انتخاب آدرس -->
+    <div class="bg-white p-4 rounded-lg shadow mb-6">
+      <h2 class="font-bold text-lg mb-2">انتخاب آدرس تحویل</h2>
+      <div id="map" class="w-full h-64 rounded border"></div>
+      <input type="hidden" id="latitude" name="latitude" value="{{ order.latitude|default:'' }}">
+      <input type="hidden" id="longitude" name="longitude" value="{{ order.longitude|default:'' }}">
+      <p class="mt-2 text-gray-600">روی نقشه کلیک کنید تا موقعیت انتخاب شود.</p>
+    </div>
+
+    {% if order %}
+      <form method="POST" action="{% url 'checkout' order.id %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="bg-green-700 hover:bg-green-800 text-white px-6 py-2 rounded-lg transition">✅ ثبت سفارش</button>
+      </form>
     {% endif %}
+
+  {% else %}
+    <p class="text-center text-gray-600 mt-12 text-lg">سبد خرید شما خالی است 🌿</p>
+  {% endif %}
+
 </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // نقشه
+    const map = L.map('map').setView([35.6892, 51.3890], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    let marker;
+    map.on('click', function(e){
+      const lat = e.latlng.lat.toFixed(6);
+      const lng = e.latlng.lng.toFixed(6);
+      if(marker) map.removeLayer(marker);
+      marker = L.marker([lat, lng]).addTo(map);
+      document.getElementById('latitude').value = lat;
+      document.getElementById('longitude').value = lng;
+    });
+
+    const latInput = document.getElementById('latitude').value;
+    const lngInput = document.getElementById('longitude').value;
+    if(latInput && lngInput) {
+        marker = L.marker([latInput, lngInput]).addTo(map);
+        map.setView([latInput, lngInput], 14);
+    }
+});
+
+// CSRF
+function getCSRFToken() {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith('csrftoken=')) {
+                cookieValue = decodeURIComponent(cookie.substring('csrftoken='.length));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// AJAX POST
+function updateCart(url, action, id){
+    fetch(url, {
+        method: 'POST',
+        headers: {'X-CSRFToken': getCSRFToken()}
+    })
+    .then(res => {
+        if(!res.ok) throw new Error('خطا در سرور');
+        return res.json();
+    })
+    .then(data => {
+        if(data.success){
+            const itemEl = document.getElementById(`item-${id}`);
+            const qtyEl = document.getElementById(`quantity-${id}`);
+            const totalEl = document.getElementById('total-price');
+
+            if(action === 'remove'){
+                if(itemEl) itemEl.remove();
+            } else if(qtyEl){
+                qtyEl.textContent = data.quantity || (action==='increase'?parseInt(qtyEl.textContent)+1:parseInt(qtyEl.textContent)-1);
+                itemEl.classList.add('animate-update');
+                setTimeout(()=>itemEl.classList.remove('animate-update'), 300);
+            }
+
+            if(totalEl) totalEl.textContent = data.total_price || totalEl.textContent;
+        } else {
+            alert(data.error || "خطا در بروزرسانی سبد خرید");
+        }
+    })
+    .catch(err => alert(err.message));
+}
+</script>
 
 </body>
 </html>

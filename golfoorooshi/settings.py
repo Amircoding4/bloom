@@ -2,9 +2,10 @@
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 from django.contrib.messages import constants as messages
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
 
@@ -19,6 +20,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+LOGIN_URL = '/login/'
+
+LOGIN_REDIRECT_URL = '/'  # home
 
 # Application definition
 
@@ -32,9 +36,15 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     'shop',
     'rest_framework',
+    'comments',
+    'django.contrib.sites',
+    'django.contrib.sitemaps',
+    'combined_gifts',
     
 
 ]
+SITE_ID = 1
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -44,6 +54,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'shop.session_timeout.AutoLogoutMiddleware',
 ]
 
 ROOT_URLCONF = "golfoorooshi.urls"
@@ -51,7 +62,7 @@ ROOT_URLCONF = "golfoorooshi.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        'DIRS': [BASE_DIR / 'shop' / 'templates'], 
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -74,6 +85,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
+        
     }
 }
 
@@ -114,9 +126,13 @@ USE_TZ = True
 
 import os
 
+import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'shop', 'static'),  # ← مسیر درست
+]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -126,3 +142,32 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.UserRateThrottle',
+        'rest_framework.throttling.AnonRateThrottle'
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'user': '10/min',
+        'anon': '3/min',
+    }
+}
+# انقضای سشن‌ها وقتی مرورگر بسته می‌شود
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+# زمان انقضای سشن بعد از بی‌فعالیتی (بر حسب ثانیه)
+SESSION_COOKIE_AGE = 15 # یعنی 15 دقیقه
+
+# فعال کردن ذخیره زمان آخرین فعالیت کاربر
+SESSION_SAVE_EVERY_REQUEST = True
+
+# افزایش امنیت کوکی‌ها
+#SESSION_COOKIE_SECURE = True          # فقط روی HTTPS ارسال شود
+SESSION_COOKIE_HTTPONLY = True        # جاوااسکریپت نتواند به کوکی دسترسی داشته باشد
+SESSION_COOKIE_SAMESITE = 'Strict'    # از حملات CSRF جلوگیری می‌کند
+
+

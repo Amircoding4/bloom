@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سفارش موفق 🌿</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50">
+
+{% include 'header.html' %}
+
+<div class="max-w-3xl mx-auto py-16 px-8 text-center">
+    <h1 class="text-3xl font-bold mb-6">✅ سفارش شما ثبت شد!</h1>
+    <p class="mb-4">شماره سفارش شما: <strong>{{ order.id }}</strong></p>
+    <p class="mb-8">جمع کل: <strong>{{ order.total_price }} تومان</strong></p>
+<h1>سفارش شما ثبت شد ✅</h1>
+<p>برای تایید سفارش، می‌توانید پیام زیر را به واتساپ ما ارسال کنید:</p>
+<a href="{{ whatsapp_url }}" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded">
+    ارسال به واتساپ
+</a>
+
+   
+</div>
+
+</body>
+</html>

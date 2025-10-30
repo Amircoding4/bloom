@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دسته‌گل‌ها - گل‌فروشی سبز</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Noto Sans Arabic', sans-serif; }
+</style>
+</head>
+
+<body class="bg-green-50 text-gray-800">
+
+<!-- ✅ هدر -->
+{% include 'header.html' %}
+
+<div class="pt-24"></div>
+
+<!-- ✅ محتوای صفحه -->
+<div id="main-content" class="pt-28">
+
+  <!-- بخش معرفی -->
+  <section class="text-center py-12 bg-green-700 text-white">
+    <h1 class="text-4xl font-bold mb-4">دسته‌گل‌های خاص برای هر مناسبتی</h1>
+    <p class="text-lg">از دسته‌گل‌های عاشقانه تا رسمی — با عشق طراحی‌شده برای لحظات خاص شما 🌹</p>
+  </section>
+
+  <!-- دسته‌بندی داخلی -->
+  <section class="py-10 px-6 text-center bg-green-100">
+    <h2 class="text-2xl font-bold mb-6">دسته‌بندی‌های دسته‌گل</h2>
+    <div class="flex flex-wrap justify-center gap-6">
+      <a href="#birthday" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">🎂 دسته‌گل تولد</a>
+      <a href="#box" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">💐 باکس گل</a>
+      <a href="#funeral" class="bg-white p-4 rounded-xl shadow-md hover:scale-105 transition">⚱️ دسته‌گل ترحیم</a>
+    </div>
+  </section>
+
+  <!-- 🎂 دسته گل تولد -->
+  <section id="birthday" class="py-16 px-6 text-center">
+    <h3 class="text-3xl font-bold mb-10 text-green-800">🎂 دسته‌گل تولد</h3>
+    <div class="max-w-6xl mx-auto">
+      <!-- دسکتاپ -->
+      <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for product in birthday_products %}
+        <div class="bg-white rounded-2xl border border-transparent overflow-hidden flex flex-col
+                    shadow-[0_4px_12px_rgba(128,0,32,0.3)]
+                    hover:translate-y-[-5px] hover:shadow-[0_6px_18px_rgba(128,0,32,0.5)]
+                    transition-transform duration-300">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+          {% else %}
+            <img src="{% static 'default.png' %}" alt="{{ product.name }}" class="w-full h-48 sm:h-52 object-cover">
+          {% endif %}
+          <div class="p-4 sm:p-5 flex flex-col flex-grow">
+            <h4 class="text-lg font-bold mb-1">{{ product.name }}</h4>
+            <p class="text-gray-600 mb-2 flex-grow text-sm">{{ product.description|truncatewords:15 }}</p>
+            <div class="flex justify-between items-center mb-3 text-gray-700 text-sm font-light">
+              <span>{{ product.price }} تومان</span>
+            </div>
+            <div class="flex gap-2">
+              <a href="{% url 'product_detail' product.id %}" 
+                 class="flex-1 bg-[#800020] text-white py-2 rounded-lg font-light text-center
+                        shadow-[0_2px_8px_rgba(128,0,32,0.5)]
+                        hover:bg-[#a00030] hover:shadow-[0_4px_12px_rgba(160,0,48,0.6)]
+                        transition-all duration-300">
+                مشاهده
+              </a>
+              <div class="flex-1">
+                <button type="button" class="add-to-cart-btn w-full px-4 py-2 rounded-full border border-green-700 text-green-700 hover:bg-green-700 hover:text-white transition duration-300"
+                        data-url="{% url 'add_to_cart_ajax' product.id %}"
+                        data-product-name="{{ product.name }}">
+                  افزودن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- موبایل -->
+      <div class="md:hidden flex gap-4 overflow-x-auto py-2 px-1">
+        {% for product in birthday_products %}
+          {% include 'partials/product_card_mobile.html' %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 💐 باکس گل -->
+  <section id="box" class="py-16 px-6 text-center bg-green-50">
+    <h3 class="text-3xl font-bold mb-10 text-green-800">💐 باکس گل</h3>
+    <div class="max-w-6xl mx-auto">
+      {% for product in box_products %}
+        {% include 'partials/product_card.html' %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ⚱️ دسته گل ترحیم -->
+ <section id="funeral" class="py-16 px-6 text-center bg-gray-100">
+  <h3 class="text-3xl font-bold mb-10 text-gray-800">⚱️ دسته‌گل ترحیم</h3>
+  <div class="max-w-6xl mx-auto">
+  <!-- دسکتاپ -->
+  <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    {% for product in funeral_products %}
+      {% include 'product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <!-- موبایل -->
+  <div class="md:hidden flex gap-4 overflow-x-auto py-2 px-1">
+    {% for product in funeral_products %}
+      {% include 'product_card.html' %}
+    {% endfor %}
+  </div>
+</div>
+
+</section>
+
+</div>
+
+<!-- ✅ فوتر -->
+{% include 'footer.html' %}
+
+<!-- ✅ پیام سراسری بالای صفحه -->
+<div id="global-cart-message" class="fixed top-4 left-1/2 -translate-x-1/2 bg-green-700 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-500 z-50"></div>
+
+<!-- ✅ اسکریپت AJAX و منو -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // --- دریافت CSRF ---
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            document.cookie.split(";").forEach(cookie => {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            });
+        }
+        return cookieValue;
+    }
+
+    // --- افزودن به سبد خرید ---
+    const addButtons = document.querySelectorAll(".add-to-cart-btn");
+    const globalMessage = document.getElementById("global-cart-message");
+
+    addButtons.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = btn.dataset.url;
+            const productName = btn.dataset.productName || "محصول";
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: `quantity=1`
+            })
+            .then(res => res.json())
+            .then(data => {
+                globalMessage.textContent = data.success 
+                    ? `${productName} به سبد خرید اضافه شد!`
+                    : data.error || "خطا در افزودن محصول";
+                globalMessage.className = `fixed top-4 left-1/2 -translate-x-1/2 px-6 py-3 rounded-lg shadow-lg z-50 text-white transition-opacity duration-500 ${
+                    data.success ? "bg-green-700" : "bg-red-600"
+                } opacity-100 pointer-events-auto`;
+                setTimeout(() => {
+                    globalMessage.classList.remove("opacity-100", "pointer-events-auto");
+                }, 2500);
+            })
+            .catch(() => {
+                globalMessage.textContent = "خطا در ارتباط با سرور";
+                globalMessage.className = "fixed top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg opacity-100 pointer-events-auto transition-opacity duration-500 z-50";
+                setTimeout(() => {
+                    globalMessage.classList.remove("opacity-100", "pointer-events-auto");
+                }, 2500);
+            });
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>

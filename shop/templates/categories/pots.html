@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه گل و گلدان — ShopPot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: sans-serif; }
+    .category-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,245,0.95));
+      backdrop-filter: blur(6px);
+    }
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-green-50 text-gray-800">
+
+  {% include 'header.html' %}
+
+  <div class="pt-28"></div>
+
+  <!-- 🔹 دسته‌بندی‌ها -->
+  <section class="max-w-6xl mx-auto px-4 mb-12 text-center">
+    <h1 class="text-4xl font-bold text-green-800 mb-6">به فروشگاه گل و گلدان خوش آمدید 🌿</h1>
+    <p class="text-gray-700 mb-10">دسته‌بندی محصولات را انتخاب کنید:</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+      {% for cat in categories %}
+      <a href="#cat-{{ cat.slug }}" class="category-card p-4 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1 cursor-pointer flex flex-col items-center">
+        {% if cat.image %}
+        <div class="w-24 h-24 mb-2 overflow-hidden rounded-full border-2 border-green-200">
+          <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="w-full h-full object-cover">
+        </div>
+        {% else %}
+        <div class="w-24 h-24 mb-2 flex items-center justify-center bg-gray-100 rounded-full text-gray-400">تصویر ندارد</div>
+        {% endif %}
+        <div class="text-lg font-semibold text-green-700">{{ cat.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 🔹 محصولات هر دسته -->
+  <section class="max-w-6xl mx-auto px-4 space-y-20">
+    {% for cat in categories %}
+    <div id="cat-{{ cat.slug }}" class="scroll-mt-28">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">{{ cat.name }}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for prod in cat.products.all %}
+        <div class="product-card shadow">
+          <div class="w-full h-48 bg-gray-100 overflow-hidden">
+            {% if prod.image %}
+            <img src="{{ prod.image.url }}" alt="{{ prod.title }}" class="w-full h-full object-cover">
+            {% else %}
+            <div class="w-full h-full flex items-center justify-center text-gray-400">تصویر ندارد</div>
+            {% endif %}
+          </div>
+          <div class="p-4 text-center">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">{{ prod.title }}</h4>
+            <p class="text-green-700 font-bold">{{ prod.price }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <footer class="bg-white border-t mt-20 py-6 text-center text-gray-500">
+    © 2025 فروشگاه گل و گلدان
+  </footer>
+
+  <script>
+    // اسکرول نرم برای لینک دسته‌ها
+    document.querySelectorAll('a[href^="#cat-"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const id = a.getAttribute('href').substring(1);
+        const target = document.getElementById(id);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 100;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
